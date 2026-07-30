@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Guía gamificada de dropshipping de ropa - Aprende paso a paso">
+    <link rel="manifest" href="manifest.json">
+    <title>🛒 DropGuía - Aprende Dropshipping Jugando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #0a0a14;
+    --bg2: #12121f;
+    --bg3: #1a1a2e;
+    --green: #4ade80;
+    --green-dim: #22c55e;
+    --green-glow: rgba(74, 222, 128, 0.15);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --border: #2d2d44;
+    --gold: #fbbf24;
+    --purple: #a78bfa;
+    --red: #f87171;
+    --blue: #60a5fa;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+/* HEADER */
+.header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+.header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+}
+.app-name { font-size: 1.2rem; font-weight: 700; }
+.xp-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 600;
+}
+.xp-count { color: var(--green); }
+.rank-badge {
+    background: var(--green-glow); color: var(--green);
+    padding: 3px 10px; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 600;
+}
+.tabs {
+    display: flex; gap: 4px;
+    background: var(--bg); border-radius: 10px; padding: 3px;
+}
+.tab {
+    flex: 1; padding: 8px 12px; text-align: center;
+    border-radius: 8px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 500;
+    transition: all 0.3s ease;
+    border: none; background: transparent; color: var(--text-dim);
+}
+.tab.active {
+    background: var(--green); color: var(--bg);
+    font-weight: 700;
+}
+/* MAIN */
+main { padding-top: 110px; padding-bottom: 30px; max-width: 800px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+/* GAME MODE */
+.game-container { display: none; }
+.game-container.active { display: block; }
+.guide-container { display: none; }
+.guide-container.active { display: block; }
+
+/* STREAK & STATS */
+.stats-bar {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; text-align: center;
+}
+.stat-card .value { font-size: 1.4rem; font-weight: 700; color: var(--green); }
+.stat-card .label { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
+
+/* PROGRESS */
+.overall-progress {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 20px;
+}
+.progress-bar-bg {
+    background: var(--bg); border-radius: 8px; height: 10px;
+    overflow: hidden; margin-top: 8px;
+}
+.progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--green), var(--green-dim));
+    border-radius: 8px; transition: width 0.5s ease;
+}
+.progress-label { font-size: 0.8rem; color: var(--text-dim); }
+/* LEVELS */
+.levels-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.level-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; cursor: pointer;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.level-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.level-card.locked { opacity: 0.5; cursor: not-allowed; }
+.level-card.locked:hover { border-color: var(--border); transform: none; }
+.level-card.current { border-color: var(--green); box-shadow: 0 0 20px var(--green-glow); }
+.level-card.completed { border-color: var(--green-dim); }
+.level-card.completed::after {
+    content: '✓'; position: absolute; top: 12px; right: 16px;
+    font-size: 1.2rem; color: var(--green);
+}
+.level-num { font-size: 0.7rem; color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.level-title { font-size: 1.05rem; font-weight: 700; margin: 4px 0; }
+.level-desc { font-size: 0.8rem; color: var(--text-dim); }
+.level-progress { margin-top: 10px; }
+
+/* BADGES */
+.badges-section { margin-bottom: 20px; }
+.badges-section h3 { font-size: 0.9rem; margin-bottom: 10px; color: var(--text-dim); }
+.badges-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px;
+    font-size: 0.75rem; opacity: 0.4; transition: all 0.3s;
+}
+.badge-item.earned { opacity: 1; border-color: var(--gold); background: rgba(251,191,36,0.1); }
+/* LEVEL DETAIL VIEW */
+.level-detail { display: none; }
+.level-detail.active { display: block; }
+.back-btn {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 16px; border-radius: 8px;
+    cursor: pointer; font-size: 0.85rem; margin-bottom: 16px;
+    transition: all 0.2s;
+}
+.back-btn:hover { border-color: var(--green); }
+.lesson-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; margin-bottom: 16px;
+}
+.lesson-box h3 { color: var(--green); margin-bottom: 10px; font-size: 1rem; }
+.lesson-box p { font-size: 0.88rem; line-height: 1.6; color: var(--text-dim); }
+.video-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white; border: none; padding: 10px 20px;
+    border-radius: 10px; cursor: pointer; font-weight: 600;
+    font-size: 0.85rem; margin-top: 12px; transition: transform 0.2s;
+}
+.video-btn:hover { transform: scale(1.05); }
+
+/* QUIZ */
+.quiz-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; margin-top: 16px;
+}
+.quiz-box h3 { color: var(--purple); margin-bottom: 16px; }
+.quiz-question { margin-bottom: 20px; }
+.quiz-question p { font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 10px 14px; border-radius: 8px;
+    cursor: pointer; font-size: 0.83rem; transition: all 0.2s;
+}
+.quiz-opt:hover { border-color: var(--green); background: var(--green-glow); }
+.quiz-opt.correct { border-color: var(--green); background: rgba(74,222,128,0.2); color: var(--green); }
+.quiz-opt.wrong { border-color: var(--red); background: rgba(248,113,113,0.1); color: var(--red); }
+.quiz-opt.disabled { pointer-events: none; }
+.quiz-submit {
+    background: var(--green); color: var(--bg); border: none;
+    padding: 12px 24px; border-radius: 10px; font-weight: 700;
+    cursor: pointer; font-size: 0.9rem; margin-top: 16px;
+    display: none; transition: transform 0.2s;
+}
+.quiz-submit:hover { transform: scale(1.05); }
+/* GUIDE MODE */
+.accordion { margin-bottom: 12px; }
+.accordion-header {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.3s;
+}
+.accordion-header:hover { border-color: var(--green); }
+.accordion-header.open { border-radius: 12px 12px 0 0; border-color: var(--green); }
+.accordion-header h3 { font-size: 0.95rem; }
+.accordion-arrow { transition: transform 0.3s; font-size: 0.8rem; }
+.accordion-header.open .accordion-arrow { transform: rotate(180deg); }
+.accordion-body {
+    background: var(--bg2); border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 12px 12px; padding: 0; max-height: 0;
+    overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.accordion-body.open { padding: 16px; max-height: 2000px; }
+
+/* TOOL CARDS */
+.tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+@media(max-width:500px) { .tools-grid { grid-template-columns: 1fr; } }
+.tool-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+}
+.tool-card h4 { font-size: 0.85rem; color: var(--green); margin-bottom: 4px; }
+.tool-card .price { font-size: 0.75rem; color: var(--gold); }
+.tool-card .desc { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+.tool-card a { color: var(--blue); font-size: 0.72rem; text-decoration: none; }
+
+/* CHECKLIST */
+.checklist { margin-bottom: 16px; }
+.checklist-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 0.85rem; }
+.checklist-item input[type=checkbox] { accent-color: var(--green); width: 16px; height: 16px; }
+
+/* NOTES */
+.notes-area {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px; color: var(--text);
+    font-family: 'Inter', sans-serif; font-size: 0.82rem;
+    resize: vertical; min-height: 80px; margin-top: 10px;
+}
+.notes-area:focus { outline: none; border-color: var(--green); }
+
+/* VIDEOS */
+.videos-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.video-thumb {
+    flex: 1; min-width: 140px; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.video-thumb:hover { border-color: var(--green); transform: scale(1.02); }
+.video-thumb img { width: 100%; display: block; }
+/* CONFETTI */
+.confetti-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.confetti-piece {
+    position: absolute; top: -10px;
+    width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall 3s ease-out forwards;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pulse { animation: pulse 0.5s ease; }
+
+/* XP POPUP */
+.xp-popup {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--green); color: var(--bg);
+    padding: 16px 32px; border-radius: 16px;
+    font-size: 1.5rem; font-weight: 800;
+    z-index: 10000; opacity: 0;
+    animation: xpPop 1.5s ease forwards;
+}
+@keyframes xpPop {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(0.5); }
+    20% { opacity: 1; transform: translate(-50%,-50%) scale(1.2); }
+    40% { transform: translate(-50%,-50%) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%,-60%) scale(0.8); }
+}
+
+/* SECTION TITLE */
+.section-title { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
+    </style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+    <div class="header-top">
+        <span class="app-name">🛒 DropGuía</span>
+        <div class="xp-badge">
+            <span class="xp-count" id="xpDisplay">0 XP</span>
+            <span class="rank-badge" id="rankDisplay">Novato</span>
+        </div>
+    </div>
+    <div class="tabs">
+        <button class="tab active" onclick="switchMode('guide')">📖 Guía</button>
+        <button class="tab" onclick="switchMode('game')">🎮 Juego</button>
+    </div>
+</header>
+
+<main>
+<!-- ========== GUIDE MODE ========== -->
+<div class="guide-container active" id="guideMode">
+    <div class="section-title">📖 Guía Completa de Dropshipping de Ropa</div>
+    <div id="guideAccordions"></div>
+</div>
+
+<!-- ========== GAME MODE ========== -->
+<div class="game-container" id="gameMode">
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-card"><div class="value" id="streakVal">0</div><div class="label">🔥 Racha (días)</div></div>
+        <div class="stat-card"><div class="value" id="levelsCompleted">0/6</div><div class="label">📊 Niveles</div></div>
+        <div class="stat-card"><div class="value" id="totalXpStat">0</div><div class="label">⚡ XP Total</div></div>
+    </div>
+    <!-- Overall Progress -->
+    <div class="overall-progress">
+        <div class="progress-label">Progreso general: <span id="overallPct">0</span>%</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallBar" style="width:0%"></div></div>
+    </div>
+    <!-- Badges -->
+    <div class="badges-section">
+        <h3>🏆 Insignias</h3>
+        <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+    <!-- Levels List -->
+    <div class="section-title">🗺️ Ruta de Aprendizaje</div>
+    <div class="levels-list" id="levelsList"></div>
+    <!-- Level Detail (hidden by default) -->
+    <div class="level-detail" id="levelDetail"></div>
+</div>
+</main>
+
+<div class="confetti-container" id="confettiContainer"></div>
+<script>
+// ===== DATA =====
+const LEVELS = [
+  {
+    id: 'nicho', num: 1, title: 'Nicho', icon: '🎯',
+    desc: 'Encuentra tu micro-nicho rentable de ropa',
+    badge: '🎯 Nicho elegido',
+    lesson: 'Tu nicho es la base de todo. No vendas "ropa" en general — eso es un océano rojo. Enfócate en un micro-nicho: ropa streetwear para skaters, gym wear minimalista, ropa cottagecore, etc. Usa Google Trends para verificar si el interés va en subida. Revisa TikTok y Pinterest para ver qué estilos están trending. Antes de elegir nombre, verifica que el dominio .com y el @ de Instagram estén disponibles.',
+    video: 'https://www.youtube.com/watch?v=nicho-dropshipping',
+    tools: [
+      { name: 'Google Trends', price: 'Gratis', desc: 'Ver demanda y tendencias de búsqueda', link: 'https://trends.google.com' },
+      { name: 'Sell The Trend', price: '$40/mes', desc: 'Descubre productos ganadores y nichos', link: 'https://www.sellthetrend.com' },
+      { name: 'PiPiAds', price: '$77/mes', desc: 'Espía ads ganadores en TikTok', link: 'https://www.pipiads.com' }
+    ],
+    checklist: ['Investigar 5 micro-nichos en Google Trends', 'Revisar hashtags en TikTok/Pinterest', 'Elegir 1 nicho con demanda creciente', 'Verificar dominio .com disponible', 'Verificar @ de Instagram disponible', 'Definir nombre de marca'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Qué herramienta gratuita te permite ver si un nicho tiene demanda creciente?', opts: ['PiPiAds','Google Trends','AutoDS','Klaviyo'], correct: 1 },
+      { q: '¿Cuál es mejor estrategia para elegir nicho?', opts: ['Vender ropa para todos','Enfocarte en un micro-nicho específico','Copiar exactamente a un competidor','Elegir el más barato'], correct: 1 },
+      { q: '¿Qué debes verificar antes de elegir nombre de marca?', opts: ['Que suene bonito','Que el .com y @ de Instagram estén disponibles','Que sea largo','Que tenga números'], correct: 1 }
+    ]
+  },
+  {
+    id: 'proveedores', num: 2, title: 'Proveedores', icon: '📦',
+    desc: 'Conecta con los mejores proveedores de ropa',
+    badge: '📦 Proveedor listo',
+    lesson: 'Tienes dos caminos: Print-on-Demand (POD) para crear tu marca con diseños propios, o dropshipping tradicional con catálogo existente. POD (Printful, Printify) es ideal si quieres marca propia. CJDropshipping tiene el catálogo más grande de ropa trending gratis. Spocket conecta proveedores con envío rápido. SIEMPRE pide muestras antes de vender para verificar calidad real.',
+    video: 'https://www.youtube.com/watch?v=proveedores-drop',
+    tools: [
+      { name: 'Printful', price: 'Gratis', desc: 'POD premium con mockups profesionales', link: 'https://www.printful.com' },
+      { name: 'Printify', price: 'Gratis/$29', desc: 'POD con red de proveedores globales', link: 'https://www.printify.com' },
+      { name: 'CJDropshipping', price: 'Gratis', desc: 'Catálogo masivo de ropa trending', link: 'https://www.cjdropshipping.com' },
+      { name: 'Spocket', price: '$39/mes', desc: 'Proveedores con envío rápido US/EU', link: 'https://www.spocket.co' }
+    ],
+    checklist: ['Decidir entre POD y dropshipping tradicional', 'Crear cuenta en 2-3 proveedores', 'Comparar precios y tiempos de envío', 'Pedir muestras de 3-5 productos', 'Evaluar calidad de muestras', 'Elegir proveedor principal'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Cuál modelo es mejor si quieres crear tu propia marca de ropa?', opts: ['Dropshipping tradicional','Print-on-Demand','Comprar al mayoreo','Hacer la ropa tú mismo'], correct: 1 },
+      { q: '¿Qué proveedor es GRATIS y tiene el catálogo más grande de ropa trending?', opts: ['Spocket','Printful','CJDropshipping','Zendrop'], correct: 2 },
+      { q: '¿Por qué debes pedir muestras antes de vender?', opts: ['Para tener ropa gratis','Para verificar la calidad real','Para revenderlas','No es necesario'], correct: 1 }
+    ]
+  },
+  {
+    id: 'tienda', num: 3, title: 'Tienda', icon: '🏪',
+    desc: 'Crea tu tienda online profesional',
+    badge: '🏪 Tienda live',
+    lesson: 'Shopify es el estándar para dropshipping — actualmente ofrece $1/mes por 3 meses para empezar. Storebuild.ai puede crear una tienda completa con AI en 5 minutos (tema, productos, páginas legales). Asegúrate de tener: página de inicio atractiva, páginas de producto con buenas fotos, política de envío clara, y pasarela de pago configurada. Siempre haz un pedido de prueba antes de lanzar.',
+    video: 'https://www.youtube.com/watch?v=tienda-shopify',
+    tools: [
+      { name: 'Shopify', price: '$1-39/mes', desc: 'Plataforma #1 para tiendas online', link: 'https://www.shopify.com' },
+      { name: 'Storebuild.ai', price: '$19', desc: 'Crea tienda Shopify completa con AI en 5 min', link: 'https://www.storebuild.ai' }
+    ],
+    checklist: ['Crear cuenta Shopify ($1/mes oferta)', 'Elegir o generar tema con AI', 'Importar productos del proveedor', 'Configurar pasarela de pago', 'Crear páginas legales', 'Hacer pedido de prueba completo', 'Configurar dominio personalizado'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Cuál es la oferta actual de Shopify para empezar?', opts: ['$39/mes','Gratis siempre','$1/mes por 3 meses','$100/mes'], correct: 2 },
+      { q: '¿Qué hace Storebuild.ai?', opts: ['Diseña ropa','Crea una tienda Shopify completa con AI en 5 min','Procesa pedidos','Hace marketing'], correct: 1 },
+      { q: '¿Cuál es el último paso antes de lanzar tu tienda?', opts: ['Elegir colores','Hacer un pedido de prueba','Agregar 100 productos','Comprar ads'], correct: 1 }
+    ]
+  },
+  {
+    id: 'diseno', num: 4, title: 'Diseño', icon: '🎨',
+    desc: 'Crea diseños y contenido visual irresistible',
+    badge: '🎨 Primer diseño',
+    lesson: 'Midjourney es la mejor AI para crear estampados artísticos únicos — genera diseños que nadie más tiene. Kittl es perfecto para layouts de camisetas con templates pro. Canva sirve para mockups y contenido de redes. PicJam AI genera fotos con modelos virtuales sin necesidad de fotógrafo. Para Printful, exporta siempre en 300 DPI / 4000x4000px mínimo.',
+    video: 'https://www.youtube.com/watch?v=diseno-ai',
+    tools: [
+      { name: 'Midjourney', price: '$10/mes', desc: 'AI #1 para estampados artísticos únicos', link: 'https://www.midjourney.com' },
+      { name: 'Kittl', price: 'Gratis/$15', desc: 'Editor de diseños con templates pro', link: 'https://www.kittl.com' },
+      { name: 'Canva', price: 'Gratis/$13', desc: 'Diseño gráfico y mockups fácil', link: 'https://www.canva.com' },
+      { name: 'PicJam', price: 'Gratis', desc: 'Genera fotos con modelos AI', link: 'https://www.picjam.ai' }
+    ],
+    checklist: ['Crear cuenta Midjourney', 'Generar 10 diseños para tu nicho', 'Editar diseños en Kittl/Canva', 'Exportar en 300 DPI / 4000x4000px', 'Subir diseños a proveedor POD', 'Generar fotos con modelos AI (PicJam)', 'Crear mockups para la tienda'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Cuál AI es la MEJOR para crear estampados artísticos?', opts: ['Canva','Midjourney','Later','ManyChat'], correct: 1 },
+      { q: '¿Qué hace PicJam AI?', opts: ['Programa posts','Genera fotos con modelos AI sin fotógrafo','Procesa pedidos','Investiga nichos'], correct: 1 },
+      { q: '¿En qué resolución debes exportar diseños para Printful?', opts: ['72 DPI','150 DPI','300 DPI / 4000x4000px','No importa'], correct: 2 }
+    ]
+  },
+  {
+    id: 'marketing', num: 5, title: 'Marketing', icon: '📣',
+    desc: 'Lanza tu marketing orgánico y de pago',
+    badge: '📣 Primer post',
+    lesson: 'La estrategia probada: empieza con contenido orgánico (Reels, TikToks), identifica qué posts funcionan mejor, y convierte esos en ads pagados. Xyla AI publica automáticamente en 6 redes sociales desde tu tienda. Predis.ai genera contenido con AI. ManyChat envía DMs automáticos cuando alguien comenta en tus posts. CapCut es gratis y la mejor app para editar Reels/TikToks. Klaviyo maneja email marketing gratis hasta 250 contactos.',
+    video: 'https://www.youtube.com/watch?v=marketing-drop',
+    tools: [
+      { name: 'Xyla AI', price: '$19/mes', desc: 'Publica en 6 redes automáticamente', link: 'https://www.xyla.ai' },
+      { name: 'Predis.ai', price: '$32/mes', desc: 'Genera contenido de redes con AI', link: 'https://www.predis.ai' },
+      { name: 'ManyChat', price: 'Gratis', desc: 'DMs automáticos en Instagram', link: 'https://www.manychat.com' },
+      { name: 'CapCut', price: 'Gratis', desc: 'Editor de video #1 para Reels/TikTok', link: 'https://www.capcut.com' },
+      { name: 'Klaviyo', price: 'Gratis', desc: 'Email marketing (gratis hasta 250)', link: 'https://www.klaviyo.com' }
+    ],
+    checklist: ['Crear cuentas en Instagram y TikTok', 'Configurar Xyla AI para autopublicación', 'Crear 10 Reels/TikToks con CapCut', 'Configurar ManyChat para DMs automáticos', 'Publicar contenido 1x/día por 2 semanas', 'Identificar posts con mejor engagement', 'Convertir mejores posts en ads pagados', 'Configurar Klaviyo para emails'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Qué herramienta publica contenido de tu tienda en 6 redes automáticamente?', opts: ['ManyChat','Xyla AI','Klaviyo','Google Trends'], correct: 1 },
+      { q: '¿Qué hace ManyChat?', opts: ['Diseña ropa','Envía DMs automáticos cuando alguien comenta','Crea tiendas','Edita videos'], correct: 1 },
+      { q: '¿Cuál es la estrategia probada para ads?', opts: ['Gastar $500 el día 1','Contenido orgánico → mejores posts → convertir en ads','Solo hacer ads sin contenido','No hacer ads nunca'], correct: 1 },
+      { q: '¿Qué app es GRATIS y la mejor para editar Reels?', opts: ['Predis.ai','Midjourney','CapCut','Shopify'], correct: 2 }
+    ]
+  },
+  {
+    id: 'automatizar', num: 6, title: 'Automatizar', icon: '🤖',
+    desc: 'Pon tu negocio en autopilot',
+    badge: '🤖 Full autopilot',
+    lesson: 'El objetivo final: que tu negocio funcione con 10-20 minutos diarios de tu tiempo. AutoDS importa productos, ajusta precios automáticamente y procesa pedidos sin intervención. DSers es la alternativa gratuita para fulfillment. Gorgias AI resuelve el 67% de tickets de soporte sin intervención humana. Con el stack completo automatizado, tu trabajo es solo revisar métricas y crear contenido nuevo.',
+    video: 'https://www.youtube.com/watch?v=automatizar-drop',
+    tools: [
+      { name: 'AutoDS', price: '$26/mes', desc: 'Importa productos, precios auto, pedidos auto', link: 'https://www.autods.com' },
+      { name: 'DSers', price: 'Gratis/$20', desc: 'Fulfillment automático para AliExpress', link: 'https://www.dsers.com' },
+      { name: 'Gorgias', price: '$10/mes', desc: 'AI support - resuelve 67% de tickets sola', link: 'https://www.gorgias.com' }
+    ],
+    checklist: ['Instalar AutoDS o DSers en Shopify', 'Configurar reglas de precio automáticas', 'Activar fulfillment automático', 'Instalar Gorgias para soporte AI', 'Configurar respuestas automáticas', 'Establecer rutina diaria de 15 min', 'Crear dashboard de métricas clave'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Qué hace AutoDS?', opts: ['Diseña logos','Importa productos, precios auto, pedidos automáticos','Publica en Instagram','Genera emails'], correct: 1 },
+      { q: '¿Qué porcentaje de tickets resuelve Gorgias AI sin intervención humana?', opts: ['10%','35%','67%','100%'], correct: 2 },
+      { q: '¿Cuánto tiempo diario necesitas con el stack autopilot completo?', opts: ['8 horas','4 horas','10-20 minutos','0 minutos'], correct: 2 }
+    ]
+  }
+];
+
+const RANKS = [
+  { name: 'Novato', min: 0 },
+  { name: 'Aprendiz', min: 100 },
+  { name: 'Builder', min: 250 },
+  { name: 'Seller', min: 500 },
+  { name: 'Pro', min: 800 },
+  { name: 'Magnate', min: 1200 }
+];
+
+const BADGES = LEVELS.map(l => l.badge);
+
+// ===== STATE =====
+let state = loadState();
+
+function defaultState() {
+  return {
+    xp: 0,
+    completedLevels: [],
+    quizScores: {},
+    videosWatched: [],
+    badges: [],
+    streak: 0,
+    lastVisit: null,
+    notes: {},
+    checklists: {},
+    currentMode: 'guide'
+  };
+}
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('dropguia_state');
+    return s ? { ...defaultState(), ...JSON.parse(s) } : defaultState();
+  } catch(e) { return defaultState(); }
+}
+
+function saveState() {
+  localStorage.setItem('dropguia_state', JSON.stringify(state));
+}
+
+function addXP(amount) {
+  state.xp += amount;
+  saveState();
+  updateUI();
+  showXPPopup('+' + amount + ' XP');
+}
+
+function showXPPopup(text) {
+  const popup = document.createElement('div');
+  popup.className = 'xp-popup';
+  popup.textContent = text;
+  document.body.appendChild(popup);
+  setTimeout(() => popup.remove(), 1600);
+}
+
+function getRank(xp) {
+  let rank = RANKS[0];
+  for (const r of RANKS) { if (xp >= r.min) rank = r; }
+  return rank.name;
+}
+
+// ===== STREAK =====
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (state.lastVisit === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  if (state.lastVisit === yesterday) {
+    state.streak++;
+  } else if (state.lastVisit !== today) {
+    state.streak = 1;
+  }
+  state.lastVisit = today;
+  saveState();
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#4ade80','#fbbf24','#a78bfa','#60a5fa','#f87171','#fb923c'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.innerHTML = '', 4000);
+}
+
+// ===== UI =====
+function switchMode(mode) {
+  state.currentMode = mode;
+  saveState();
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 0 && mode === 'guide') || (i === 1 && mode === 'game'));
+  });
+  document.getElementById('guideMode').classList.toggle('active', mode === 'guide');
+  document.getElementById('gameMode').classList.toggle('active', mode === 'game');
+  if (mode === 'game') {
+    document.getElementById('levelDetail').style.display = 'none';
+    document.getElementById('levelsList').style.display = 'flex';
+    document.querySelector('.stats-bar').style.display = 'grid';
+    document.querySelector('.overall-progress').style.display = 'block';
+    document.querySelector('.badges-section').style.display = 'block';
+  }
+}
+
+function updateUI() {
+  document.getElementById('xpDisplay').textContent = state.xp + ' XP';
+  document.getElementById('rankDisplay').textContent = getRank(state.xp);
+  document.getElementById('streakVal').textContent = state.streak;
+  document.getElementById('levelsCompleted').textContent = state.completedLevels.length + '/6';
+  document.getElementById('totalXpStat').textContent = state.xp;
+  const pct = Math.round((state.completedLevels.length / 6) * 100);
+  document.getElementById('overallPct').textContent = pct;
+  document.getElementById('overallBar').style.width = pct + '%';
+  renderBadges();
+  renderLevels();
+}
+
+function renderBadges() {
+  const grid = document.getElementById('badgesGrid');
+  grid.innerHTML = BADGES.map(b =>
+    `<div class="badge-item ${state.badges.includes(b) ? 'earned' : ''}">${b}</div>`
+  ).join('');
+}
+
+function renderLevels() {
+  const list = document.getElementById('levelsList');
+  list.innerHTML = LEVELS.map((lvl, i) => {
+    const completed = state.completedLevels.includes(lvl.id);
+    const unlocked = i === 0 || state.completedLevels.includes(LEVELS[i-1].id);
+    const current = unlocked && !completed;
+    let cls = 'level-card';
+    if (completed) cls += ' completed';
+    else if (current) cls += ' current';
+    else if (!unlocked) cls += ' locked';
+    return `<div class="${cls}" onclick="${unlocked ? `openLevel('${lvl.id}')` : ''}">
+      <div class="level-num">NIVEL ${lvl.num}</div>
+      <div class="level-title">${lvl.icon} ${lvl.title}</div>
+      <div class="level-desc">${lvl.desc}</div>
+      ${unlocked && !completed ? `<div class="level-progress"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${getLevelProgress(lvl.id)}%"></div></div></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function getLevelProgress(id) {
+  const score = state.quizScores[id];
+  const watched = state.videosWatched.includes(id);
+  if (!score && !watched) return 0;
+  let pct = 0;
+  if (watched) pct += 30;
+  if (score) pct += 70 * (score.correct / score.total);
+  return Math.round(pct);
+}
+
+function openLevel(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  if (!lvl) return;
+  document.getElementById('levelsList').style.display = 'none';
+  document.querySelector('.stats-bar').style.display = 'none';
+  document.querySelector('.overall-progress').style.display = 'none';
+  document.querySelector('.badges-section').style.display = 'none';
+  const detail = document.getElementById('levelDetail');
+  detail.style.display = 'block';
+  detail.className = 'level-detail active fade-in';
+  const alreadyCompleted = state.completedLevels.includes(id);
+  detail.innerHTML = `
+    <button class="back-btn" onclick="closeLevel()">← Volver</button>
+    <div class="lesson-box">
+      <h3>${lvl.icon} Nivel ${lvl.num}: ${lvl.title}</h3>
+      <p>${lvl.lesson}</p>
+      <button class="video-btn" onclick="watchVideo('${id}')">▶️ Ver Video del Nivel ${state.videosWatched.includes(id) ? '(Visto ✓)' : ''}</button>
+    </div>
+    <div class="quiz-box">
+      <h3>🧠 Quiz - ${lvl.title}</h3>
+      <div id="quizContent_${id}"></div>
+      ${alreadyCompleted ? '<p style="color:var(--green);margin-top:10px;">✅ ¡Nivel completado!</p>' : ''}
+    </div>
+  `;
+  renderQuiz(id);
+}
+
+function closeLevel() {
+  document.getElementById('levelDetail').style.display = 'none';
+  document.getElementById('levelsList').style.display = 'flex';
+  document.querySelector('.stats-bar').style.display = 'grid';
+  document.querySelector('.overall-progress').style.display = 'block';
+  document.querySelector('.badges-section').style.display = 'block';
+  updateUI();
+}
+
+function watchVideo(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  if (!state.videosWatched.includes(id)) {
+    state.videosWatched.push(id);
+    addXP(20);
+  }
+  window.open(lvl.video, '_blank');
+}
+
+function renderQuiz(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  const container = document.getElementById('quizContent_' + id);
+  if (state.completedLevels.includes(id)) {
+    container.innerHTML = '<p style="color:var(--text-dim);font-size:0.85rem;">Ya completaste este quiz. ¡Buen trabajo!</p>';
+    return;
+  }
+  let html = '';
+  lvl.quiz.forEach((q, qi) => {
+    html += `<div class="quiz-question" id="qq_${id}_${qi}">
+      <p>${qi+1}. ${q.q}</p>
+      <div class="quiz-options">
+        ${q.opts.map((opt, oi) => `<div class="quiz-opt" data-level="${id}" data-q="${qi}" data-opt="${oi}" onclick="selectAnswer('${id}',${qi},${oi})">${opt}</div>`).join('')}
+      </div>
+    </div>`;
+  });
+  html += `<button class="quiz-submit" id="submitQuiz_${id}" onclick="submitQuiz('${id}')">✅ Verificar Respuestas</button>`;
+  container.innerHTML = html;
+}
+
+let selectedAnswers = {};
+
+function selectAnswer(levelId, qIndex, optIndex) {
+  if (!selectedAnswers[levelId]) selectedAnswers[levelId] = {};
+  selectedAnswers[levelId][qIndex] = optIndex;
+  // Highlight selected
+  const opts = document.querySelectorAll(`[data-level="${levelId}"][data-q="${qIndex}"]`);
+  opts.forEach((o, i) => {
+    o.style.border = i === optIndex ? '2px solid var(--green)' : '1px solid var(--border)';
+    o.style.background = i === optIndex ? 'var(--green-glow)' : 'var(--bg3)';
+  });
+  // Show submit button if all answered
+  const lvl = LEVELS.find(l => l.id === levelId);
+  const answered = Object.keys(selectedAnswers[levelId] || {}).length;
+  if (answered === lvl.quiz.length) {
+    document.getElementById('submitQuiz_' + levelId).style.display = 'inline-block';
+  }
+}
+
+function submitQuiz(levelId) {
+  const lvl = LEVELS.find(l => l.id === levelId);
+  const answers = selectedAnswers[levelId] || {};
+  let correct = 0;
+  lvl.quiz.forEach((q, qi) => {
+    const opts = document.querySelectorAll(`[data-level="${levelId}"][data-q="${qi}"]`);
+    opts.forEach(o => o.classList.add('disabled'));
+    const selected = answers[qi];
+    if (selected === q.correct) {
+      opts[selected].classList.add('correct');
+      correct++;
+    } else {
+      if (selected !== undefined) opts[selected].classList.add('wrong');
+      opts[q.correct].classList.add('correct');
+    }
+  });
+  // Award XP
+  const xpEarned = correct * 10;
+  state.quizScores[levelId] = { correct, total: lvl.quiz.length };
+  saveState();
+  if (xpEarned > 0) addXP(xpEarned);
+  // Check if level completed (all correct OR at least 70%)
+  const passPct = correct / lvl.quiz.length;
+  if (passPct >= 0.7 && !state.completedLevels.includes(levelId)) {
+    state.completedLevels.push(levelId);
+    state.badges.push(lvl.badge);
+    addXP(50);
+    saveState();
+    launchConfetti();
+    setTimeout(() => {
+      document.getElementById('submitQuiz_' + levelId).textContent = '🎉 ¡Nivel Completado! +50 XP';
+      document.getElementById('submitQuiz_' + levelId).style.background = 'var(--gold)';
+    }, 300);
+  } else if (passPct < 0.7) {
+    document.getElementById('submitQuiz_' + levelId).textContent = `${correct}/${lvl.quiz.length} — Necesitas 70% para pasar. Reintenta.`;
+    document.getElementById('submitQuiz_' + levelId).style.background = 'var(--red)';
+    document.getElementById('submitQuiz_' + levelId).style.display = 'inline-block';
+    // Allow retry after 2s
+    setTimeout(() => {
+      selectedAnswers[levelId] = {};
+      renderQuiz(levelId);
+    }, 2500);
+  }
+  document.getElementById('submitQuiz_' + levelId).style.display = 'inline-block';
+  document.getElementById('submitQuiz_' + levelId).disabled = true;
+}
+
+// ===== GUIDE MODE =====
+function renderGuide() {
+  const container = document.getElementById('guideAccordions');
+  container.innerHTML = LEVELS.map((lvl, i) => {
+    const savedChecks = state.checklists[lvl.id] || {};
+    const savedNotes = state.notes[lvl.id] || '';
+    return `<div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>${lvl.icon} Paso ${lvl.num}: ${lvl.title}</h3>
+        <span class="accordion-arrow">▼</span>
+      </div>
+      <div class="accordion-body">
+        <!-- Videos -->
+        <div class="section-title" style="margin-top:0">🎬 Videos</div>
+        <div class="videos-row">
+          ${lvl.videos.map((v, vi) => `<div class="video-thumb" onclick="window.open('${lvl.video}','_blank')"><img src="${v}" alt="Video ${vi+1}" loading="lazy"></div>`).join('')}
+        </div>
+        <!-- Tools -->
+        <div class="section-title">🛠️ Herramientas</div>
+        <div class="tools-grid">
+          ${lvl.tools.map(t => `<div class="tool-card">
+            <h4>${t.name}</h4>
+            <div class="price">💰 ${t.price}</div>
+            <div class="desc">${t.desc}</div>
+            <a href="${t.link}" target="_blank">Visitar →</a>
+          </div>`).join('')}
+        </div>
+        <!-- Checklist -->
+        <div class="section-title">✅ Checklist</div>
+        <div class="checklist">
+          ${lvl.checklist.map((item, ci) => `<label class="checklist-item">
+            <input type="checkbox" ${savedChecks[ci] ? 'checked' : ''} onchange="toggleCheck('${lvl.id}',${ci},this.checked)">
+            <span>${item}</span>
+          </label>`).join('')}
+        </div>
+        <!-- Notes -->
+        <div class="section-title">📝 Mis Notas</div>
+        <textarea class="notes-area" placeholder="Escribe tus notas para ${lvl.title}..." onchange="saveNote('${lvl.id}',this.value)">${savedNotes}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleAccordion(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+  document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+function toggleCheck(levelId, index, checked) {
+  if (!state.checklists[levelId]) state.checklists[levelId] = {};
+  state.checklists[levelId][index] = checked;
+  saveState();
+}
+
+function saveNote(levelId, text) {
+  state.notes[levelId] = text;
+  saveState();
+}
+
+// ===== INIT =====
+function init() {
+  updateStreak();
+  renderGuide();
+  updateUI();
+  // Restore mode
+  if (state.currentMode === 'game') switchMode('game');
+}
+
+init();
+
+// ===== SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    console.log('SW registered:', reg.scope);
+  }).catch(err => {
+    console.log('SW registration failed (normal for local dev):', err);
+  });
+}
+</script>
+</body>
+</html>

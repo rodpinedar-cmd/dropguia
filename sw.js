@@ -1,5 +1,6 @@
-const CACHE_NAME = 'dropguia-v1';
+const CACHE_NAME = 'dropguia-v2';
 const ASSETS = [
+  './dropguia_game.html',
   './dropshipping_proyecto.html',
   './manifest.json',
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap'

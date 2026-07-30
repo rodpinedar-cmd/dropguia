@@ -1,894 +1,841 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🛒 Guía Dropshipping de Ropa — Proyecto Interactivo</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#4ade80">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DropGuía">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a14'/><text y='.9em' x='50%' text-anchor='middle' font-size='65'>🛒</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Guía gamificada de dropshipping de ropa - Aprende paso a paso">
+    <link rel="manifest" href="manifest.json">
+    <title>🛒 DropGuía - Aprende Dropshipping Jugando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --bg: #0a0a14; --bg2: #0f0f1a; --bg3: #1a1a2e;
-  --green: #4ade80; --green-dim: rgba(74,222,128,0.15);
-  --purple: #a78bfa; --purple-dim: rgba(167,139,250,0.15);
-  --red: #f87171; --red-dim: rgba(248,113,113,0.15);
-  --blue: #38bdf8; --blue-dim: rgba(56,189,248,0.15);
-  --yellow: #facc15; --yellow-dim: rgba(250,204,21,0.1);
-  --text: #e0e0e0; --text2: #aaa; --text3: #666;
-  --sidebar-w: 260px;
-  --header-h: 60px;
+    --bg: #0a0a14;
+    --bg2: #12121f;
+    --bg3: #1a1a2e;
+    --green: #4ade80;
+    --green-dim: #22c55e;
+    --green-glow: rgba(74, 222, 128, 0.15);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --border: #2d2d44;
+    --gold: #fbbf24;
+    --purple: #a78bfa;
+    --red: #f87171;
+    --blue: #60a5fa;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; overflow-x: hidden; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+/* HEADER */
+.header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+.header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+}
+.app-name { font-size: 1.2rem; font-weight: 700; }
+.xp-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 600;
+}
+.xp-count { color: var(--green); }
+.rank-badge {
+    background: var(--green-glow); color: var(--green);
+    padding: 3px 10px; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 600;
+}
+.tabs {
+    display: flex; gap: 4px;
+    background: var(--bg); border-radius: 10px; padding: 3px;
+}
+.tab {
+    flex: 1; padding: 8px 12px; text-align: center;
+    border-radius: 8px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 500;
+    transition: all 0.3s ease;
+    border: none; background: transparent; color: var(--text-dim);
+}
+.tab.active {
+    background: var(--green); color: var(--bg);
+    font-weight: 700;
+}
+/* MAIN */
+main { padding-top: 110px; padding-bottom: 30px; max-width: 800px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 
-/* ═══ HEADER ═══ */
-.header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: rgba(10,10,20,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(74,222,128,0.1); display: flex; align-items: center; padding: 0 24px; z-index: 1000; }
-.header .logo { color: var(--green); font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.header .logo span { font-size: 22px; }
-.header .header-progress { flex: 1; margin: 0 30px; }
-.header .header-progress .track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
-.header .header-progress .fill { height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); border-radius: 4px; transition: width 0.5s; }
-.header .header-right { display: flex; align-items: center; gap: 12px; }
-.header .pct-label { color: var(--yellow); font-weight: 700; font-size: 16px; }
-.header .theme-toggle { background: none; border: 1px solid var(--text3); color: var(--text); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
-.menu-btn { display: none; background: none; border: 1px solid var(--green); color: var(--green); width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 18px; }
+/* GAME MODE */
+.game-container { display: none; }
+.game-container.active { display: block; }
+.guide-container { display: none; }
+.guide-container.active { display: block; }
 
-/* ═══ SIDEBAR ═══ */
-.sidebar { position: fixed; top: var(--header-h); left: 0; width: var(--sidebar-w); height: calc(100vh - var(--header-h)); background: var(--bg2); border-right: 1px solid rgba(74,222,128,0.08); overflow-y: auto; padding: 20px 0; z-index: 900; transition: transform 0.3s; }
-.sidebar .nav-item { display: flex; align-items: center; gap: 10px; padding: 12px 20px; font-size: 13px; color: var(--text2); cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
-.sidebar .nav-item:hover { background: rgba(74,222,128,0.04); color: var(--text); }
-.sidebar .nav-item.active { color: var(--green); border-left-color: var(--green); background: rgba(74,222,128,0.06); }
-.sidebar .nav-item .nav-icon { font-size: 16px; width: 22px; text-align: center; }
-.sidebar .nav-item .nav-check { margin-left: auto; color: var(--green); font-size: 14px; opacity: 0; transition: opacity 0.3s; }
-.sidebar .nav-item.completed .nav-check { opacity: 1; }
-.sidebar .nav-item .nav-pct { margin-left: auto; font-size: 10px; color: var(--text3); background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 10px; }
-.sidebar-section { padding: 8px 20px; font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-top: 14px; }
+/* STREAK & STATS */
+.stats-bar {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; text-align: center;
+}
+.stat-card .value { font-size: 1.4rem; font-weight: 700; color: var(--green); }
+.stat-card .label { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
 
-/* ═══ MAIN ═══ */
-.main { margin-left: var(--sidebar-w); margin-top: var(--header-h); padding: 30px 40px; min-height: calc(100vh - var(--header-h)); }
+/* PROGRESS */
+.overall-progress {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 20px;
+}
+.progress-bar-bg {
+    background: var(--bg); border-radius: 8px; height: 10px;
+    overflow: hidden; margin-top: 8px;
+}
+.progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--green), var(--green-dim));
+    border-radius: 8px; transition: width 0.5s ease;
+}
+.progress-label { font-size: 0.8rem; color: var(--text-dim); }
+/* LEVELS */
+.levels-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.level-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; cursor: pointer;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.level-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.level-card.locked { opacity: 0.5; cursor: not-allowed; }
+.level-card.locked:hover { border-color: var(--border); transform: none; }
+.level-card.current { border-color: var(--green); box-shadow: 0 0 20px var(--green-glow); }
+.level-card.completed { border-color: var(--green-dim); }
+.level-card.completed::after {
+    content: '✓'; position: absolute; top: 12px; right: 16px;
+    font-size: 1.2rem; color: var(--green);
+}
+.level-num { font-size: 0.7rem; color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.level-title { font-size: 1.05rem; font-weight: 700; margin: 4px 0; }
+.level-desc { font-size: 0.8rem; color: var(--text-dim); }
+.level-progress { margin-top: 10px; }
 
-/* ═══ SECTION ═══ */
-.section { max-width: 820px; margin: 0 auto 40px; opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
-.section.visible { opacity: 1; transform: translateY(0); }
-.section-header { margin-bottom: 20px; }
-.section-header h2 { font-size: 24px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 12px; }
-.section-header h2 .badge { font-size: 11px; background: var(--green-dim); color: var(--green); padding: 4px 10px; border-radius: 12px; font-weight: 500; }
-.section-header p { color: var(--text2); font-size: 13px; margin-top: 8px; max-width: 650px; }
+/* BADGES */
+.badges-section { margin-bottom: 20px; }
+.badges-section h3 { font-size: 0.9rem; margin-bottom: 10px; color: var(--text-dim); }
+.badges-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px;
+    font-size: 0.75rem; opacity: 0.4; transition: all 0.3s;
+}
+.badge-item.earned { opacity: 1; border-color: var(--gold); background: rgba(251,191,36,0.1); }
+/* LEVEL DETAIL VIEW */
+.level-detail { display: none; }
+.level-detail.active { display: block; }
+.back-btn {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 16px; border-radius: 8px;
+    cursor: pointer; font-size: 0.85rem; margin-bottom: 16px;
+    transition: all 0.2s;
+}
+.back-btn:hover { border-color: var(--green); }
+.lesson-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; margin-bottom: 16px;
+}
+.lesson-box h3 { color: var(--green); margin-bottom: 10px; font-size: 1rem; }
+.lesson-box p { font-size: 0.88rem; line-height: 1.6; color: var(--text-dim); }
+.video-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white; border: none; padding: 10px 20px;
+    border-radius: 10px; cursor: pointer; font-weight: 600;
+    font-size: 0.85rem; margin-top: 12px; transition: transform 0.2s;
+}
+.video-btn:hover { transform: scale(1.05); }
 
-/* ═══ CARDS ═══ */
-.card { background: linear-gradient(145deg, var(--bg2), var(--bg3)); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; margin-bottom: 16px; transition: all 0.2s; }
-.card:hover { border-color: rgba(74,222,128,0.2); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
-.card h3 { color: var(--purple); font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+/* QUIZ */
+.quiz-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; margin-top: 16px;
+}
+.quiz-box h3 { color: var(--purple); margin-bottom: 16px; }
+.quiz-question { margin-bottom: 20px; }
+.quiz-question p { font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 10px 14px; border-radius: 8px;
+    cursor: pointer; font-size: 0.83rem; transition: all 0.2s;
+}
+.quiz-opt:hover { border-color: var(--green); background: var(--green-glow); }
+.quiz-opt.correct { border-color: var(--green); background: rgba(74,222,128,0.2); color: var(--green); }
+.quiz-opt.wrong { border-color: var(--red); background: rgba(248,113,113,0.1); color: var(--red); }
+.quiz-opt.disabled { pointer-events: none; }
+.quiz-submit {
+    background: var(--green); color: var(--bg); border: none;
+    padding: 12px 24px; border-radius: 10px; font-weight: 700;
+    cursor: pointer; font-size: 0.9rem; margin-top: 16px;
+    display: none; transition: transform 0.2s;
+}
+.quiz-submit:hover { transform: scale(1.05); }
+/* GUIDE MODE */
+.accordion { margin-bottom: 12px; }
+.accordion-header {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.3s;
+}
+.accordion-header:hover { border-color: var(--green); }
+.accordion-header.open { border-radius: 12px 12px 0 0; border-color: var(--green); }
+.accordion-header h3 { font-size: 0.95rem; }
+.accordion-arrow { transition: transform 0.3s; font-size: 0.8rem; }
+.accordion-header.open .accordion-arrow { transform: rotate(180deg); }
+.accordion-body {
+    background: var(--bg2); border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 12px 12px; padding: 0; max-height: 0;
+    overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.accordion-body.open { padding: 16px; max-height: 2000px; }
 
-/* ═══ CHECKLIST ═══ */
-.checklist { list-style: none; }
-.checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; margin: 2px 0; border-radius: 10px; cursor: pointer; transition: all 0.15s; font-size: 13px; color: var(--text); }
-.checklist li:hover { background: rgba(74,222,128,0.03); }
-.checklist li.checked { opacity: 0.5; }
-.checklist li.checked .task-text { text-decoration: line-through; color: var(--text3); }
-.checklist li.checked .cb { background: var(--green); border-color: var(--green); }
-.checklist li.checked .cb::after { content: '✓'; color: #000; font-size: 11px; font-weight: 700; }
-.cb { width: 22px; height: 22px; min-width: 22px; border: 2px solid rgba(74,222,128,0.4); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; margin-top: 1px; }
-.cb:hover { border-color: var(--green); background: rgba(74,222,128,0.1); }
-.task-text { flex: 1; line-height: 1.5; }
-.task-text b { color: #fff; font-weight: 600; }
+/* TOOL CARDS */
+.tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+@media(max-width:500px) { .tools-grid { grid-template-columns: 1fr; } }
+.tool-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+}
+.tool-card h4 { font-size: 0.85rem; color: var(--green); margin-bottom: 4px; }
+.tool-card .price { font-size: 0.75rem; color: var(--gold); }
+.tool-card .desc { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+.tool-card a { color: var(--blue); font-size: 0.72rem; text-decoration: none; }
 
-/* ═══ VIDEO CARDS ═══ */
-.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin: 16px 0; }
-.video-card { background: var(--bg); border: 1px solid rgba(248,113,113,0.12); border-radius: 14px; overflow: hidden; transition: all 0.25s; }
-.video-card:hover { border-color: rgba(248,113,113,0.35); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(248,113,113,0.08); }
-.video-card .thumb { position: relative; width: 100%; padding-bottom: 56.25%; background: #111; }
-.video-card .thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-.video-card:hover .thumb img { transform: scale(1.03); }
-.video-card .thumb .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; background: rgba(248,113,113,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; box-shadow: 0 4px 15px rgba(248,113,113,0.4); transition: transform 0.2s; }
-.video-card:hover .thumb .play { transform: translate(-50%,-50%) scale(1.1); }
-.video-card .vid-body { padding: 14px 16px; }
-.video-card .vid-body h4 { color: var(--red); font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-.video-card .vid-body p { color: var(--text3); font-size: 11px; line-height: 1.5; margin-bottom: 8px; }
-.video-card .vid-body a { color: var(--blue); font-size: 11px; text-decoration: none; font-weight: 500; }
+/* CHECKLIST */
+.checklist { margin-bottom: 16px; }
+.checklist-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 0.85rem; }
+.checklist-item input[type=checkbox] { accent-color: var(--green); width: 16px; height: 16px; }
 
-/* ═══ TOOL CARDS ═══ */
-.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
-.tool-card { background: var(--bg); border: 1px solid rgba(167,139,250,0.12); border-radius: 14px; padding: 18px; transition: all 0.25s; }
-.tool-card:hover { border-color: rgba(167,139,250,0.35); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(167,139,250,0.08); }
-.tool-card .tool-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-.tool-card .tool-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(167,139,250,0.08); display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.tool-card .tool-icon img { width: 28px; height: 28px; object-fit: contain; }
-.tool-card .tool-top h4 { color: var(--purple); font-size: 14px; font-weight: 600; }
-.tool-card .tool-top .price { color: var(--yellow); font-size: 10px; font-weight: 600; }
-.tool-card .tool-desc { color: var(--text2); font-size: 11px; line-height: 1.6; margin-bottom: 10px; }
-.tool-card .tool-link { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); font-size: 11px; text-decoration: none; padding: 5px 12px; border: 1px solid var(--blue-dim); border-radius: 8px; font-weight: 500; transition: all 0.2s; }
-.tool-card .tool-link:hover { background: var(--blue-dim); }
-.tool-card .tool-screenshot { width: 100%; height: 90px; border-radius: 10px; margin-top: 10px; overflow: hidden; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); }
-.tool-card .tool-screenshot img { width: 100%; height: 100%; object-fit: cover; }
+/* NOTES */
+.notes-area {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px; color: var(--text);
+    font-family: 'Inter', sans-serif; font-size: 0.82rem;
+    resize: vertical; min-height: 80px; margin-top: 10px;
+}
+.notes-area:focus { outline: none; border-color: var(--green); }
 
-/* ═══ STEP EXPLAINER ═══ */
-.steps-visual { margin: 16px 0; }
-.step-item { display: flex; gap: 14px; padding: 14px 0; position: relative; }
-.step-item:not(:last-child)::after { content:''; position: absolute; left: 17px; top: 48px; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--green-dim), transparent); }
-.step-item .step-num { width: 36px; height: 36px; min-width: 36px; background: linear-gradient(135deg, var(--green), #22c55e); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
-.step-item .step-content b { color: var(--blue); font-size: 13px; }
-.step-item .step-content p { color: var(--text2); font-size: 12px; margin-top: 3px; }
-
-/* ═══ TIP ═══ */
-.tip { background: var(--yellow-dim); border: 1px solid rgba(250,204,21,0.15); border-radius: 12px; padding: 14px 18px; margin: 14px 0; font-size: 12px; color: var(--yellow); display: flex; align-items: flex-start; gap: 10px; }
-.tip .tip-icon { font-size: 18px; }
-
-/* ═══ NOTES ═══ */
-.notes-card { background: rgba(167,139,250,0.03); border: 1px solid rgba(167,139,250,0.1); border-radius: 12px; padding: 16px; margin-top: 16px; }
-.notes-card label { color: var(--purple); font-size: 11px; font-weight: 600; display: block; margin-bottom: 8px; }
-.notes-card textarea { width: 100%; min-height: 80px; background: var(--bg); color: var(--text); border: 1px solid rgba(167,139,250,0.15); border-radius: 10px; padding: 12px 14px; font-size: 12px; font-family: inherit; resize: vertical; transition: border-color 0.2s; }
-.notes-card textarea:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(167,139,250,0.1); }
-
-/* ═══ LINKS ═══ */
-.links-card { background: rgba(56,189,248,0.02); border: 1px solid rgba(56,189,248,0.08); border-radius: 12px; padding: 14px; margin-top: 12px; }
-.links-card h4 { color: var(--blue); font-size: 11px; font-weight: 600; margin-bottom: 8px; }
-.link-item { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; }
-.link-item a { color: var(--blue); text-decoration: none; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.link-item .del-link { color: var(--red); cursor: pointer; opacity: 0.3; font-size: 14px; }
-.link-item .del-link:hover { opacity: 1; }
-.add-link-form { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.add-link-form input { background: var(--bg); border: 1px solid rgba(56,189,248,0.15); border-radius: 8px; padding: 7px 10px; font-size: 11px; color: var(--blue); font-family: inherit; }
-.add-link-form input:focus { outline: none; border-color: var(--blue); }
-.add-link-form input[name="label"] { width: 90px; color: var(--text2); }
-.add-link-form input[name="url"] { flex: 1; min-width: 150px; }
-.add-link-form button { background: var(--blue-dim); border: 1px solid rgba(56,189,248,0.3); color: var(--blue); padding: 7px 14px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600; font-family: inherit; }
-
-/* ═══ BUDGET ═══ */
-.budget-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-.budget-table td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); }
-.budget-table .cost { text-align: right; font-weight: 600; }
-.budget-table .total td { border-top: 2px solid rgba(74,222,128,0.2); font-weight: 700; font-size: 15px; }
-
-/* ═══ CALCULATOR ═══ */
-.calculator { background: var(--bg); border: 1px solid rgba(74,222,128,0.15); border-radius: 14px; padding: 20px; margin: 16px 0; }
-.calculator h4 { color: var(--green); font-size: 13px; margin-bottom: 12px; }
-.calc-row { display: flex; gap: 12px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
-.calc-row label { color: var(--text2); font-size: 12px; min-width: 120px; }
-.calc-row input { background: var(--bg2); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--green); width: 100px; font-family: inherit; }
-.calc-row input:focus { outline: none; border-color: var(--green); }
-.calc-result { margin-top: 14px; padding: 12px 16px; background: var(--green-dim); border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--green); }
-
-/* ═══ CUSTOM TASKS ═══ */
-.custom-section { margin-top: 16px; padding: 16px; background: rgba(250,204,21,0.02); border: 1px dashed rgba(250,204,21,0.15); border-radius: 12px; }
-.custom-section h4 { color: var(--yellow); font-size: 12px; margin-bottom: 10px; }
-.custom-section .ci { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 12px; color: var(--text); }
-.custom-section .ci .del-ci { color: var(--red); cursor: pointer; opacity: 0.3; font-size: 14px; }
-.custom-section .ci .del-ci:hover { opacity: 1; }
-.custom-section .add-row { display: flex; gap: 6px; margin-top: 8px; }
-.custom-section .add-row input { flex: 1; background: var(--bg); border: 1px solid rgba(250,204,21,0.15); border-radius: 8px; padding: 8px 12px; font-size: 11px; color: var(--text); font-family: inherit; }
-.custom-section .add-row button { background: var(--yellow-dim); border: 1px solid rgba(250,204,21,0.25); color: var(--yellow); padding: 8px 14px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: 600; }
-
-/* ═══ FLOATING SAVE ═══ */
-.fab { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
-.fab button { width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; font-size: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); transition: all 0.2s; }
-.fab button:hover { transform: scale(1.1); }
-.fab .fab-save { background: var(--green); color: #000; }
-.fab .fab-export { background: var(--purple); color: #fff; }
-.fab .fab-top { background: var(--bg3); color: var(--text); border: 1px solid rgba(255,255,255,0.1); }
-
-/* ═══ TOAST ═══ */
-.toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--green); color: #000; padding: 12px 28px; border-radius: 12px; font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.3s; z-index: 2000; pointer-events: none; box-shadow: 0 8px 30px rgba(74,222,128,0.3); }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ═══ CONFETTI ═══ */
-.confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3000; overflow: hidden; }
-.confetti { position: absolute; width: 10px; height: 10px; border-radius: 2px; animation: confetti-fall 2.5s ease-out forwards; }
-@keyframes confetti-fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
-
-/* ═══ RESPONSIVE ═══ */
-@media (max-width: 900px) {
-  .sidebar { transform: translateX(-100%); }
-  .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 20px; }
-  .menu-btn { display: flex; align-items: center; justify-content: center; margin-right: 10px; }
-  .video-grid, .tools-grid { grid-template-columns: 1fr; }
+/* VIDEOS */
+.videos-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.video-thumb {
+    flex: 1; min-width: 140px; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.video-thumb:hover { border-color: var(--green); transform: scale(1.02); }
+.video-thumb img { width: 100%; display: block; }
+/* CONFETTI */
+.confetti-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.confetti-piece {
+    position: absolute; top: -10px;
+    width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall 3s ease-out forwards;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
 }
 
-/* ═══ LIGHT THEME ═══ */
-body.light { --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9; --text: #1e293b; --text2: #64748b; --text3: #94a3b8; }
-body.light .header { background: rgba(255,255,255,0.95); border-bottom-color: rgba(0,0,0,0.08); }
-body.light .sidebar { background: #fff; border-right-color: rgba(0,0,0,0.06); }
-body.light .card { background: #fff; border-color: rgba(0,0,0,0.06); }
-body.light .video-card { background: #fff; border-color: rgba(0,0,0,0.06); }
-body.light .tool-card { background: #fff; border-color: rgba(0,0,0,0.06); }
-body.light .checklist li:hover { background: rgba(74,222,128,0.05); }
-body.light .notes-card textarea { background: #f8fafc; border-color: rgba(167,139,250,0.2); color: #1e293b; }
-body.light .calc-row input { background: #f8fafc; color: #166534; }
-</style>
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pulse { animation: pulse 0.5s ease; }
+
+/* XP POPUP */
+.xp-popup {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--green); color: var(--bg);
+    padding: 16px 32px; border-radius: 16px;
+    font-size: 1.5rem; font-weight: 800;
+    z-index: 10000; opacity: 0;
+    animation: xpPop 1.5s ease forwards;
+}
+@keyframes xpPop {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(0.5); }
+    20% { opacity: 1; transform: translate(-50%,-50%) scale(1.2); }
+    40% { transform: translate(-50%,-50%) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%,-60%) scale(0.8); }
+}
+
+/* SECTION TITLE */
+.section-title { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
+    </style>
 </head>
 <body>
 <!-- HEADER -->
-<div class="header">
-  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-  <div class="logo"><span>🛒</span> DropGuía</div>
-  <div class="header-progress"><div class="track"><div class="fill" id="headerFill" style="width:0%"></div></div></div>
-  <div class="header-right">
-    <span class="pct-label" id="headerPct">0%</span>
-    <button class="theme-toggle" onclick="toggleTheme()" title="Modo claro/oscuro">🌙</button>
-  </div>
-</div>
-
-<!-- SIDEBAR -->
-<nav class="sidebar" id="sidebar">
-  <div class="sidebar-section">Pasos del Proyecto</div>
-  <a class="nav-item active" href="#s0" onclick="navTo('s0')"><span class="nav-icon">🤖</span>Plan Autopilot<span class="nav-pct" style="color:var(--yellow)">⚡ NUEVO</span></a>
-  <a class="nav-item" href="#s1" onclick="navTo('s1')"><span class="nav-icon">🎯</span>1. Elegir Nicho<span class="nav-pct" data-navpct="nicho">0/5</span></a>
-  <a class="nav-item" href="#s2" onclick="navTo('s2')"><span class="nav-icon">📦</span>2. Proveedores<span class="nav-pct" data-navpct="proveedor">0/5</span></a>
-  <a class="nav-item" href="#s3" onclick="navTo('s3')"><span class="nav-icon">🏪</span>3. Crear Tienda<span class="nav-pct" data-navpct="tienda">0/12</span></a>
-  <a class="nav-item" href="#s4" onclick="navTo('s4')"><span class="nav-icon">🎨</span>4. Diseño AI<span class="nav-pct" data-navpct="diseno">0/6</span></a>
-  <a class="nav-item" href="#s5" onclick="navTo('s5')"><span class="nav-icon">📣</span>5. Marketing<span class="nav-pct" data-navpct="marketing">0/9</span></a>
-  <a class="nav-item" href="#s6" onclick="navTo('s6')"><span class="nav-icon">⚙️</span>6. Automatizar<span class="nav-pct" data-navpct="auto">0/4</span></a>
-  <div class="sidebar-section">Extras</div>
-  <a class="nav-item" href="#s7" onclick="navTo('s7')"><span class="nav-icon">💰</span>Presupuesto</a>
-  <a class="nav-item" href="#s8" onclick="navTo('s8')"><span class="nav-icon">🧮</span>Calculadora</a>
-  <a class="nav-item" href="#s9" onclick="navTo('s9')"><span class="nav-icon">📁</span>Mi Progreso</a>
-</nav>
-
-<!-- MAIN CONTENT -->
-<main class="main">
-
-<!-- ═══ PLAN AUTOPILOT ═══ -->
-<div class="section" id="s0">
-  <div class="section-header"><h2>🤖 Plan Autopilot — El flujo más automático posible <span class="badge">⚡ NUEVO</span></h2>
-  <p>Este es el stack para operar con mínimo esfuerzo. Una AI para cada paso, conectadas entre sí. Después del setup inicial (~20-30 horas), operas con 10-20 min/día.</p></div>
-
-  <div class="card">
-    <h3>📋 El flujo completo en 8 pasos:</h3>
-    <div class="steps-visual">
-      <div class="step-item"><div class="step-num">1</div><div class="step-content"><b>Elegir nicho + ideas → ChatGPT</b><p>"Dame 10 ideas de diseños para hoodies streetwear" → te da conceptos, colores, nombres. 30 min una sola vez.</p></div></div>
-      <div class="step-item"><div class="step-num">2</div><div class="step-content"><b>Generar diseños → Kittl o Midjourney</b><p>Escribes prompts → diseños PNG 4000x4000 listos para imprimir. 1-2 horas para 10-20 diseños.</p></div></div>
-      <div class="step-item"><div class="step-num">3</div><div class="step-content"><b>Subir a Printful → Design Maker</b><p>Arrastras el PNG sobre el producto (hoodie, t-shirt). 5 min por diseño. Se publica automático en tu tienda.</p></div></div>
-      <div class="step-item"><div class="step-num">4</div><div class="step-content"><b>Crear tienda → Storebuild.ai</b><p>Le dices tu nicho → te genera tienda Shopify completa en 5 min. Una sola vez.</p></div></div>
-      <div class="step-item"><div class="step-num">5</div><div class="step-content"><b>Posts + hashtags + horas + publica solo → Predis.ai</b><p>Conectas tu Instagram + Shopify. AI genera posts de tus productos, captions, hashtags, elige mejor hora, y PUBLICA SOLA. Tú solo supervisas 10 min/semana.</p></div></div>
-      <div class="step-item"><div class="step-num">6</div><div class="step-content"><b>DMs automáticos → ManyChat</b><p>"Comenta LINK" → DM automático con link de compra. Setup 30 min, luego funciona solo 24/7.</p></div></div>
-      <div class="step-item"><div class="step-num">7</div><div class="step-content"><b>Emails automáticos → Klaviyo</b><p>Bienvenida + carrito abandonado + post-compra. Setup 1 hora, luego envía solo para siempre.</p></div></div>
-      <div class="step-item"><div class="step-num">8</div><div class="step-content"><b>Pedidos automáticos → AutoDS</b><p>Cliente compra → pedido se procesa solo al proveedor → tracking se envía solo al cliente. 0 min de tu tiempo.</p></div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>⭐ Las MEJORES herramientas Autopilot (comparadas):</h3>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🏆</div><div><h4>Xyla AI — #1 para tiendas</h4><div class="price">Desde ~$19/mes (app Shopify)</div></div></div>
-        <p class="tool-desc"><b>EL MEJOR AUTOPILOT para tu tienda.</b> Conecta tu Shopify → lee tus productos → genera posts, reels, videos, carruseles, memes → publica en Instagram, TikTok, Facebook, Pinterest, X y YouTube TODO SOLO. No tocas nada. Genera contenido "creator-style" no solo fotos de producto. Es como tener un social media manager 24/7.</p>
-        <a class="tool-link" href="https://www.xyla.ai" target="_blank">→ xyla.ai</a>
-        <a class="tool-link" href="https://apps.shopify.com/xyla-ai" target="_blank" style="margin-left:6px;">→ App Shopify</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🧠</div><div><h4>Predis.ai</h4><div class="price">$32/mes</div></div></div>
-        <p class="tool-desc"><b>Mejor para crear ADS + contenido variado.</b> Genera posts completos (imagen+caption+hashtags), video ads, carruseles. Se conecta con Shopify. Auto-posting. Mejor que Xyla si quieres también crear ads pagados con AI. Incluye calendario de contenido.</p>
-        <a class="tool-link" href="https://predis.ai" target="_blank">→ Predis.ai</a>
-        <a class="tool-link" href="https://apps.shopify.com/predisai" target="_blank" style="margin-left:6px;">→ App Shopify</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🚀</div><div><h4>Ocoya</h4><div class="price">$19/mes</div></div></div>
-        <p class="tool-desc"><b>La más barata con AI Agent.</b> Genera captions, hashtags, publica en 7+ plataformas. AI Agent que publica sin ti. Comment-to-DM integrado (como ManyChat gratis). Buena para empezar con bajo presupuesto.</p>
-        <a class="tool-link" href="https://www.ocoya.com" target="_blank">→ Ocoya</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">♻️</div><div><h4>Nuelink</h4><div class="price">$18/mes</div></div></div>
-        <p class="tool-desc"><b>Mejor para "set it and forget it".</b> Conecta tu tienda → publica productos automáticamente cuando los agregas. Recicla contenido evergreen. Publica en 12 plataformas. Menos "creativo" que Xyla pero más confiable para auto-posting puro.</p>
-        <a class="tool-link" href="https://nuelink.com" target="_blank">→ Nuelink</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🎯</div><div><h4>Sell The Trend (NEXUS)</h4><div class="price">$39.97/mes</div></div></div>
-        <p class="tool-desc"><b>All-in-one para research + tienda + ads.</b> Descubre productos ganadores AI, genera descripciones, crea ads, tiene store builder. Combina investigación + venta. Bueno si empiezas de cero total.</p>
-        <a class="tool-link" href="https://www.sellthetrend.com" target="_blank">→ Sell The Trend</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🔄</div><div><h4>AutoDS</h4><div class="price">$26/mes</div></div></div>
-        <p class="tool-desc"><b>Autopilot de OPERACIONES.</b> Importa productos, cambia precios automáticamente según competencia, procesa pedidos solo, tracking automático. No es de marketing — es de operaciones. Complementa a Xyla/Predis.</p>
-        <a class="tool-link" href="https://www.autods.com" target="_blank">→ AutoDS</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>🆚 Comparación rápida — ¿Cuál uso para qué?</h3>
-    <table class="budget-table">
-      <tr style="border-bottom:2px solid var(--green-dim)"><td style="color:var(--green);font-weight:600">PROCESO</td><td style="color:var(--green);font-weight:600;text-align:right">MEJOR TOOL</td></tr>
-      <tr><td>🎯 Encontrar nicho + productos ganadores</td><td class="cost" style="text-align:right;color:var(--purple)">Sell The Trend / ChatGPT</td></tr>
-      <tr><td>🎨 Generar diseños para ropa (estampados)</td><td class="cost" style="text-align:right;color:var(--purple)">Kittl ($15) o Midjourney ($10)</td></tr>
-      <tr><td>🏪 Crear tienda en 5 min</td><td class="cost" style="text-align:right;color:var(--purple)">Storebuild.ai ($19 una vez)</td></tr>
-      <tr><td>📸 Posts + Reels + Videos automáticos</td><td class="cost" style="text-align:right;color:var(--yellow)"><b>Xyla AI</b> (el mejor)</td></tr>
-      <tr><td>🎬 Crear Ads de video para pagar</td><td class="cost" style="text-align:right;color:var(--yellow)"><b>Predis.ai</b> (el mejor)</td></tr>
-      <tr><td>#️⃣ Hashtags + mejor hora de publicar</td><td class="cost" style="text-align:right;color:var(--purple)">Predis.ai / Flick</td></tr>
-      <tr><td>💬 DMs automáticos "comenta X"</td><td class="cost" style="text-align:right;color:var(--purple)">ManyChat (gratis) / Ocoya</td></tr>
-      <tr><td>📧 Emails automáticos</td><td class="cost" style="text-align:right;color:var(--purple)">Klaviyo (gratis hasta 250)</td></tr>
-      <tr><td>📦 Procesar pedidos automático</td><td class="cost" style="text-align:right;color:var(--purple)">AutoDS ($26)</td></tr>
-      <tr><td>💬 Soporte al cliente automático</td><td class="cost" style="text-align:right;color:var(--purple)">Gorgias AI ($10)</td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h3>🏅 Mi recomendación: 3 combos según presupuesto</h3>
-    <div class="steps-visual">
-      <div class="step-item"><div class="step-num" style="background:var(--green)">$</div><div class="step-content"><b>Combo Gratis/Mínimo (~$20/mes)</b><p>Shopify $1 + Printify gratis + Canva gratis + Nuelink $18 (auto-post básico) + ManyChat gratis + ChatGPT gratis</p></div></div>
-      <div class="step-item"><div class="step-num" style="background:var(--purple)">$$</div><div class="step-content"><b>Combo Medio (~$80/mes) ⭐ RECOMENDADO</b><p>Shopify $1 + Printful gratis + Kittl $15 + Xyla AI $19 (auto-post pro) + ManyChat gratis + Klaviyo gratis + Predis.ai $32 (para ads)</p></div></div>
-      <div class="step-item"><div class="step-num" style="background:var(--yellow);color:#000">$$$</div><div class="step-content"><b>Combo Full Autopilot (~$150/mes)</b><p>Shopify $39 + AutoDS $26 + Kittl $15 + Xyla AI $19 + Predis.ai $32 + ManyChat Pro $15 + Gorgias $10 = TODO automático</p></div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>🎬 Videos para investigar cada herramienta:</h3>
-    <p style="color:var(--text2);font-size:11px;margin-bottom:12px;">Antes de pagar, ve estos videos para entender cómo funciona cada una:</p>
-    <div class="video-grid">
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=xyla+ai+shopify+social+media+autopilot+review+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/4y9FkXMPVz4/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Xyla AI — Autopilot Social Media para Shopify</h4><p>Cómo conectar tu tienda, genera reels/videos/carruseles de tus productos y publica solo en 6 redes.</p><a href="https://www.youtube.com/results?search_query=xyla+ai+shopify+social+media+autopilot+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=predis.ai+tutorial+shopify+auto+post+ads+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/0pGNyBOE_qU/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Predis.ai — Genera posts + video ads + auto-publica</h4><p>Cómo crear contenido de tus productos, ads de video, programar y publicar automáticamente.</p><a href="https://www.youtube.com/results?search_query=predis.ai+tutorial+ecommerce+auto+post+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=ocoya+ai+social+media+agent+tutorial+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Ocoya — AI Agent que maneja tus redes</h4><p>Setup del agente, auto-posting, comment-to-DM integrado. La opción barata.</p><a href="https://www.youtube.com/results?search_query=ocoya+ai+social+media+tutorial+review+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=nuelink+tutorial+auto+post+ecommerce+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/sBhO9bWfVY8/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Nuelink — Set it and Forget it</h4><p>Conectar tienda, auto-publicar productos nuevos, reciclar contenido evergreen. 12 plataformas.</p><a href="https://www.youtube.com/results?search_query=nuelink+tutorial+auto+post+shopify+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=sell+the+trend+tutorial+product+research+dropshipping+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/mxXj4drcURI/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Sell The Trend — Encontrar productos ganadores con AI</h4><p>NEXUS product discovery, competitor analysis, ads copy generator. All-in-one research.</p><a href="https://www.youtube.com/results?search_query=sell+the+trend+nexus+tutorial+dropshipping+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=kittl+tutorial+t-shirt+design+print+on+demand+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/Aj6MRX4kWCo/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Kittl — Diseñar estampados PRO sin ser diseñador</h4><p>AI genera diseños vectoriales listos para POD. Exportar PNG alta resolución para Printful.</p><a href="https://www.youtube.com/results?search_query=kittl+tutorial+t-shirt+design+pod+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=autods+tutorial+dropshipping+automation+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/zy9f9kRBpMo/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>AutoDS — Automatizar operaciones de dropshipping</h4><p>Importar productos, precios auto, procesar pedidos, tracking. El all-in-one de operaciones.</p><a href="https://www.youtube.com/results?search_query=autods+tutorial+automation+shopify+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/results?search_query=storebuild.ai+shopify+store+5+minutes+2025" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/Wz0DFAlQcqY/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Storebuild.ai — Tienda Shopify en 5 minutos con AI</h4><p>Dices tu nicho → genera tienda completa con productos, tema, páginas. Un solo pago.</p><a href="https://www.youtube.com/results?search_query=storebuild+ai+shopify+store+tutorial+2025" target="_blank">🔍 Buscar en YouTube</a></div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>🧪 Plan de pruebas — Cómo evaluar antes de pagar:</h3>
-    <ul class="checklist" data-group="pruebas">
-      <li data-task="pr1"><div class="cb"></div><div class="task-text"><b>Ver 2-3 videos</b> de cada herramienta que te interese</div></li>
-      <li data-task="pr2"><div class="cb"></div><div class="task-text"><b>Probar Xyla AI</b> — tiene free trial en Shopify App Store</div></li>
-      <li data-task="pr3"><div class="cb"></div><div class="task-text"><b>Probar Predis.ai</b> — plan gratis con generaciones limitadas</div></li>
-      <li data-task="pr4"><div class="cb"></div><div class="task-text"><b>Probar Kittl</b> — plan gratis para generar diseños de prueba</div></li>
-      <li data-task="pr5"><div class="cb"></div><div class="task-text"><b>Probar Nuelink o Ocoya</b> — ver cuál te gusta más para auto-post</div></li>
-      <li data-task="pr6"><div class="cb"></div><div class="task-text"><b>Elegir mi stack final</b> — decidir combo de herramientas</div></li>
-    </ul>
-    <div class="tip"><span class="tip-icon">💡</span>Todas estas herramientas tienen trial gratis o plan gratuito limitado. Pruébalas ANTES de pagar. Ve los videos, regístrate, juega con ellas y luego decide cuál combo funciona para ti.</div>
-  </div>
-
-  <div class="card">
-    <h3>📝 Generador de Prompts para Midjourney/Kittl:</h3>
-    <p style="color:var(--text2);font-size:11px;margin-bottom:12px;">Copia estos prompts y pégalos directamente en Midjourney o Kittl:</p>
-    <div style="background:var(--bg);border:1px solid rgba(74,222,128,0.15);border-radius:10px;padding:14px;font-family:monospace;font-size:11px;color:var(--green);margin:8px 0;line-height:1.8;">
-      <b>Streetwear:</b><br>
-      /imagine minimalist streetwear graphic, skull with roses, dark aesthetic, vector style, black background, no text, clean edges, print-ready --ar 1:1 --v 6<br><br>
-      <b>Athleisure:</b><br>
-      /imagine geometric abstract mountain landscape, gradient sunset colors, minimal lines, vector art, transparent background, t-shirt design --ar 1:1 --v 6<br><br>
-      <b>Y2K/Vintage:</b><br>
-      /imagine retro y2k butterfly and stars pattern, pastel pink and purple, nostalgic 2000s aesthetic, vector graphic, isolated on white --ar 1:1 --v 6<br><br>
-      <b>Motivational/Gym:</b><br>
-      /imagine fierce lion head, geometric low-poly style, bold contrast, motivational fitness graphic, vector, no background --ar 1:1 --v 6<br><br>
-      <b>Minimal/Clean:</b><br>
-      /imagine single continuous line drawing of a woman's face, elegant minimalist art, black ink on white, fashion illustration --ar 1:1 --v 6
-    </div>
-    <p style="color:var(--text3);font-size:10px;margin-top:8px;">💡 Cambia los detalles (colores, tema, estilo) según tu marca. Pega en Midjourney con /imagine o usa como referencia en Kittl.</p>
-  </div>
-
-  <div class="notes-card"><label>📝 Mi plan autopilot:</label><textarea data-note="autopilot" placeholder="Stack que voy a usar:&#10;- Posts automáticos: Xyla / Predis / Ocoya (¿cuál?)&#10;- Diseños: Kittl / Midjourney&#10;- DMs: ManyChat&#10;- Herramientas que probé y mis impresiones:&#10;  - Xyla: ___&#10;  - Predis: ___&#10;  - Kittl: ___&#10;Combo final elegido: ___"></textarea></div>
-  <div class="links-card"><h4>🔗 Mis links de pruebas</h4><div class="link-list" data-links="autopilot"></div><div class="add-link-form"><input name="label" placeholder="Tool probada" data-linkgroup="autopilot"><input name="url" placeholder="https://..." data-linkgroup="autopilot"><button onclick="addLink('autopilot',this)">+ Link</button></div></div>
-</div>
-
-  <div class="card">
-    <h3>💰 Costo del Stack Autopilot:</h3>
-    <table class="budget-table">
-      <tr><td>ChatGPT (ideas/nicho)</td><td class="cost" style="text-align:right;color:var(--green)">Gratis</td></tr>
-      <tr><td>Kittl (diseños)</td><td class="cost" style="text-align:right;color:var(--green)">$15/mes</td></tr>
-      <tr><td>Printful (proveedor)</td><td class="cost" style="text-align:right;color:var(--green)">$0</td></tr>
-      <tr><td>Shopify</td><td class="cost" style="text-align:right;color:var(--green)">$1-39/mes</td></tr>
-      <tr><td>Predis.ai (posts+hashtags+schedule)</td><td class="cost" style="text-align:right;color:var(--purple)">$32/mes</td></tr>
-      <tr><td>ManyChat (DMs)</td><td class="cost" style="text-align:right;color:var(--green)">$0</td></tr>
-      <tr><td>Klaviyo (emails)</td><td class="cost" style="text-align:right;color:var(--green)">$0</td></tr>
-      <tr class="total"><td>TOTAL AUTOPILOT</td><td class="cost" style="text-align:right;color:var(--yellow)">~$48-86/mes</td></tr>
-    </table>
-  </div>
-
-  <div class="tip"><span class="tip-icon">⚡</span><b>Resumen:</b> Después de las primeras 20-30 horas de setup, operas con 10-20 min/día. Predis.ai genera y publica contenido sola. ManyChat vende por DM sola. Klaviyo recupera carritos sola. AutoDS procesa pedidos solo. Tú solo revisas que todo ande y decides cuándo escalar ads.</div>
-
-  <div class="notes-card"><label>📝 Mi plan autopilot:</label><textarea data-note="autopilot" placeholder="Herramientas que voy a usar:&#10;- Diseños: ___&#10;- Posts automáticos: Predis.ai / Ocoya&#10;- DMs: ManyChat&#10;- Fecha que quiero tener todo listo: ___"></textarea></div>
-</div>
-
-<!-- ═══ PASO 1 ═══ -->
-<div class="section" id="s1">
-  <div class="section-header">
-    <h2>🎯 Paso 1: Elegir tu Nicho <span class="badge">Semana 1</span></h2>
-    <p>El primer paso es encontrar un micro-nicho específico. Las marcas exitosas de 2026 no venden "ropa para todos" — se enfocan en un público y estilo concreto con alta demanda y poca competencia directa.</p>
-  </div>
-
-  <div class="card">
-    <h3>✅ Tareas de este paso</h3>
-    <ul class="checklist" data-group="nicho">
-      <li data-task="n1"><div class="cb"></div><div class="task-text"><b>Investigar 5+ nichos</b> — Google Trends, TikTok y Pinterest para ver qué estilos crecen</div></li>
-      <li data-task="n2"><div class="cb"></div><div class="task-text"><b>Analizar 3-5 competidores</b> — Tiendas exitosas en Instagram (qué venden, precios, engagement)</div></li>
-      <li data-task="n3"><div class="cb"></div><div class="task-text"><b>Elegir mi nicho final</b> — El que combine pasión + demanda + oportunidad</div></li>
-      <li data-task="n4"><div class="cb"></div><div class="task-text"><b>Definir avatar de cliente</b> — Edad, género, estilo de vida, cuánto gasta, qué redes usa</div></li>
-      <li data-task="n5"><div class="cb"></div><div class="task-text"><b>Nombre + dominio</b> — Verificar .com disponible + @ de Instagram libre</div></li>
-    </ul>
-  </div>
-
-  <div class="tip"><span class="tip-icon">💡</span>Nichos rentables 2026: Streetwear oversized · Athleisure · Y2K/Vintage · Gym fitness · Sustainable eco · Plus-size · Workwear minimalista</div>
-
-  <div class="card">
-    <h3>🎬 Videos — Cómo encontrar tu nicho:</h3>
-    <div class="video-grid">
-      <div class="video-card">
-        <a href="https://www.youtube.com/watch?v=TSUYSegbBcg" target="_blank">
-          <div class="thumb"><img src="https://img.youtube.com/vi/TSUYSegbBcg/mqdefault.jpg" alt=""><div class="play">▶</div></div>
-        </a>
-        <div class="vid-body">
-          <h4>How to Start Dropshipping 2026 (No Sponsors)</h4>
-          <p>Criterios para elegir productos ganadores: resolver problemas, margen $30-50, evitar gimmicks. Sin patrocinios, puro valor.</p>
-          <a href="https://www.youtube.com/watch?v=TSUYSegbBcg" target="_blank">▶️ Ver en YouTube</a>
+<header class="header">
+    <div class="header-top">
+        <span class="app-name">🛒 DropGuía</span>
+        <div class="xp-badge">
+            <span class="xp-count" id="xpDisplay">0 XP</span>
+            <span class="rank-badge" id="rankDisplay">Novato</span>
         </div>
-      </div>
-      <div class="video-card">
-        <a href="https://www.youtube.com/watch?v=eKIMDsVRdYM" target="_blank">
-          <div class="thumb"><img src="https://img.youtube.com/vi/eKIMDsVRdYM/mqdefault.jpg" alt=""><div class="play">▶</div></div>
-        </a>
-        <div class="vid-body">
-          <h4>Branded Dropshipping — Construir marca real</h4>
-          <p>Cómo diferenciar tu marca de los demás. No solo revender, crear identidad que conecte.</p>
-          <a href="https://www.youtube.com/watch?v=eKIMDsVRdYM" target="_blank">▶️ Ver en YouTube</a>
-        </div>
-      </div>
     </div>
-  </div>
-
-  <div class="card">
-    <h3>🛠️ Herramientas para investigar:</h3>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">📊</div><div><h4>Google Trends</h4><div class="price">GRATIS</div></div></div>
-        <p class="tool-desc">Compara búsquedas: "streetwear" vs "athleisure". Ve si tu nicho crece o baja en el tiempo.</p>
-        <a class="tool-link" href="https://trends.google.com" target="_blank">→ Abrir</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🔍</div><div><h4>Sell The Trend</h4><div class="price">$39.97/mes</div></div></div>
-        <p class="tool-desc">AI analiza millones de productos y ventas para encontrar los ganadores antes que todos.</p>
-        <a class="tool-link" href="https://www.sellthetrend.com" target="_blank">→ Visitar</a>
-      </div>
-      <div class="tool-card">
-        <div class="tool-top"><div class="tool-icon">🕵️</div><div><h4>PiPiAds</h4><div class="price">$77/mes</div></div></div>
-        <p class="tool-desc">Espía ads activos de TikTok de tu competencia. Ve qué productos están pagando por promover.</p>
-        <a class="tool-link" href="https://pipiads.com" target="_blank">→ Visitar</a>
-      </div>
+    <div class="tabs">
+        <button class="tab active" onclick="switchMode('guide')">📖 Guía</button>
+        <button class="tab" onclick="switchMode('game')">🎮 Juego</button>
     </div>
-  </div>
+</header>
 
-  <div class="notes-card">
-    <label>📝 Mis notas de nicho:</label>
-    <textarea data-note="nicho" placeholder="Mi nicho elegido: ___&#10;Competidores analizados: ___&#10;Mi cliente ideal: edad ___, estilo ___, presupuesto ___&#10;Nombre de marca (ideas): ___"></textarea>
-  </div>
-  <div class="links-card">
-    <h4>🔗 Mis links de investigación</h4>
-    <div class="link-list" data-links="nicho"></div>
-    <div class="add-link-form"><input name="label" placeholder="Nombre" data-linkgroup="nicho"><input name="url" placeholder="https://..." data-linkgroup="nicho"><button onclick="addLink('nicho',this)">+ Link</button></div>
-  </div>
+<main>
+<!-- ========== GUIDE MODE ========== -->
+<div class="guide-container active" id="guideMode">
+    <div class="section-title">📖 Guía Completa de Dropshipping de Ropa</div>
+    <div id="guideAccordions"></div>
 </div>
 
-<!-- ═══ PASO 2 ═══ -->
-<div class="section" id="s2">
-  <div class="section-header"><h2>📦 Paso 2: Proveedores <span class="badge">Semana 1-2</span></h2>
-  <p>Dos caminos: <b>Print-on-Demand</b> (diseñas, ellos imprimen) o <b>Dropshipping tradicional</b> (ropa ya hecha). POD = marca propia. Tradicional = vender tendencias rápido.</p></div>
-  <div class="card"><h3>✅ Tareas</h3>
-    <ul class="checklist" data-group="proveedor">
-      <li data-task="p1"><div class="cb"></div><div class="task-text"><b>Decidir modelo:</b> POD (marca propia) vs Tradicional (trending)</div></li>
-      <li data-task="p2"><div class="cb"></div><div class="task-text"><b>Registrarse en 2-3 proveedores</b> y comparar catálogos</div></li>
-      <li data-task="p3"><div class="cb"></div><div class="task-text"><b>Pedir 3-5 muestras</b> para verificar calidad real</div></li>
-      <li data-task="p4"><div class="cb"></div><div class="task-text"><b>Calcular márgenes</b> (precio venta - costo - envío = ganancia)</div></li>
-      <li data-task="p5"><div class="cb"></div><div class="task-text"><b>Elegir proveedor final</b> y conectar con Shopify</div></li>
-    </ul>
-  </div>
-  <div class="card"><h3>🎬 Videos</h3>
-    <div class="video-grid">
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=a3KBibey6hs" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/a3KBibey6hs/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Printful Tutorial Completo desde cero</h4><p>Registrarse, diseñar productos, conectar Shopify, pedido de prueba.</p><a href="https://www.youtube.com/watch?v=a3KBibey6hs" target="_blank">▶️ Ver</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=huZtPr1E5fM" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/huZtPr1E5fM/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Build & Launch Shopify Store from Scratch</h4><p>Onboarding, editor, theme, productos, colecciones, go live.</p><a href="https://www.youtube.com/watch?v=huZtPr1E5fM" target="_blank">▶️ Ver</a></div></div>
+<!-- ========== GAME MODE ========== -->
+<div class="game-container" id="gameMode">
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-card"><div class="value" id="streakVal">0</div><div class="label">🔥 Racha (días)</div></div>
+        <div class="stat-card"><div class="value" id="levelsCompleted">0/6</div><div class="label">📊 Niveles</div></div>
+        <div class="stat-card"><div class="value" id="totalXpStat">0</div><div class="label">⚡ XP Total</div></div>
     </div>
-  </div>
-  <div class="card"><h3>🛠️ Proveedores</h3>
-    <div class="tools-grid">
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">⭐</div><div><h4>Printful</h4><div class="price">T-shirt ~$12</div></div></div><p class="tool-desc">Calidad #1. Branding completo, empaques custom. Integración directa Shopify.</p><a class="tool-link" href="https://www.printful.com" target="_blank">→ Registrarse</a></div>
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">⭐</div><div><h4>Printify</h4><div class="price">Gratis / $29/mes</div></div></div><p class="tool-desc">Mayor catálogo + mejores márgenes. 100+ proveedores globales.</p><a class="tool-link" href="https://www.printify.com" target="_blank">→ Registrarse</a></div>
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">🏭</div><div><h4>CJDropshipping</h4><div class="price">GRATIS</div></div></div><p class="tool-desc">Ropa trending barata. Almacenes globales. Empaques custom.</p><a class="tool-link" href="https://www.cjdropshipping.com" target="_blank">→ Registrarse</a></div>
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">🇺🇸</div><div><h4>Spocket</h4><div class="price">$39/mes</div></div></div><p class="tool-desc">Solo proveedores EU/US verificados. Envío 2-5 días.</p><a class="tool-link" href="https://www.spocket.co" target="_blank">→ Probar</a></div>
+    <!-- Overall Progress -->
+    <div class="overall-progress">
+        <div class="progress-label">Progreso general: <span id="overallPct">0</span>%</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallBar" style="width:0%"></div></div>
     </div>
-  </div>
-  <div class="notes-card"><label>📝 Notas de proveedores:</label><textarea data-note="proveedor" placeholder="Modelo: POD/Tradicional&#10;Proveedor elegido: ___&#10;Márgenes: vendo $___ - costo $___ = $___"></textarea></div>
-  <div class="links-card"><h4>🔗 Links de proveedores</h4><div class="link-list" data-links="proveedor"></div><div class="add-link-form"><input name="label" placeholder="Nombre" data-linkgroup="proveedor"><input name="url" placeholder="https://..." data-linkgroup="proveedor"><button onclick="addLink('proveedor',this)">+ Link</button></div></div>
+    <!-- Badges -->
+    <div class="badges-section">
+        <h3>🏆 Insignias</h3>
+        <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+    <!-- Levels List -->
+    <div class="section-title">🗺️ Ruta de Aprendizaje</div>
+    <div class="levels-list" id="levelsList"></div>
+    <!-- Level Detail (hidden by default) -->
+    <div class="level-detail" id="levelDetail"></div>
 </div>
-
-<!-- ═══ PASO 3 ═══ -->
-<div class="section" id="s3">
-  <div class="section-header"><h2>🏪 Paso 3: Crear la Tienda <span class="badge">Semana 2-3</span></h2>
-  <p>Shopify es la plataforma #1. Oferta: <b>$1/mes los primeros 3 meses</b>. Configuras todo: tema, logo, productos, pagos y lanzas.</p></div>
-  <div class="card"><h3>✅ Tareas (12 pasos para lanzar)</h3>
-    <ul class="checklist" data-group="tienda">
-      <li data-task="t1"><div class="cb"></div><div class="task-text"><b>Registrarse Shopify</b> — oferta $1/mes x 3 meses</div></li>
-      <li data-task="t2"><div class="cb"></div><div class="task-text"><b>Elegir tema</b> — Dawn (gratis/rápido) o Sense (moda)</div></li>
-      <li data-task="t3"><div class="cb"></div><div class="task-text"><b>Crear logo</b> con Canva AI</div></li>
-      <li data-task="t4"><div class="cb"></div><div class="task-text"><b>Personalizar</b> — colores, fuentes, banner hero</div></li>
-      <li data-task="t5"><div class="cb"></div><div class="task-text"><b>Crear páginas</b> — About Us, Contact, FAQ, Shipping Policy</div></li>
-      <li data-task="t6"><div class="cb"></div><div class="task-text"><b>Instalar app proveedor</b> (Printful/CJ/Spocket)</div></li>
-      <li data-task="t7"><div class="cb"></div><div class="task-text"><b>Importar 10-20 productos</b> con descripciones AI</div></li>
-      <li data-task="t8"><div class="cb"></div><div class="task-text"><b>Configurar pagos</b> — Stripe + PayPal</div></li>
-      <li data-task="t9"><div class="cb"></div><div class="task-text"><b>Configurar envío</b> y zonas</div></li>
-      <li data-task="t10"><div class="cb"></div><div class="task-text"><b>Comprar dominio .com</b></div></li>
-      <li data-task="t11"><div class="cb"></div><div class="task-text"><b>Pedido de prueba</b> — verificar todo el flujo</div></li>
-      <li data-task="t12"><div class="cb"></div><div class="task-text"><b>🚀 LANZAR</b> — quitar password y publicar</div></li>
-    </ul>
-  </div>
-  <div class="card"><h3>🎬 Videos</h3>
-    <div class="video-grid">
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=gvbMEqPMGbQ" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/gvbMEqPMGbQ/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Shopify Tutorial Beginners 2025 — Darrel Wilson (52 min)</h4><p>Tutorial COMPLETO desde cero. Dashboard, productos, tema, pagos, envío, lanzar.</p><a href="https://www.youtube.com/watch?v=gvbMEqPMGbQ" target="_blank">▶️ Ver completo</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=NEwmpZLVCLQ" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/NEwmpZLVCLQ/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Build Shopify Store 2025 Step by Step — Beginners</h4><p>Registrarse, tema, personalizar, productos, dominio. Oferta $1/mes.</p><a href="https://www.youtube.com/watch?v=NEwmpZLVCLQ" target="_blank">▶️ Ver</a></div></div>
-    </div>
-  </div>
-  <div class="card"><h3>📋 Paso a paso visual</h3>
-    <div class="steps-visual">
-      <div class="step-item"><div class="step-num">1</div><div class="step-content"><b>Registrarse</b><p>shopify.com → Start free trial → 3 días gratis + $1/mes x 3 meses</p></div></div>
-      <div class="step-item"><div class="step-num">2</div><div class="step-content"><b>Tema</b><p>Online Store → Themes → Dawn (rápido) o Sense (moda) → Publish</p></div></div>
-      <div class="step-item"><div class="step-num">3</div><div class="step-content"><b>Diseño</b><p>Customize → subir logo, banner hero, colores de marca</p></div></div>
-      <div class="step-item"><div class="step-num">4</div><div class="step-content"><b>Productos</b><p>Add product → título, fotos, descripción AI, precio, tallas</p></div></div>
-      <div class="step-item"><div class="step-num">5</div><div class="step-content"><b>Colecciones</b><p>"Hoodies", "T-Shirts", "New Arrivals" → asignar productos</p></div></div>
-      <div class="step-item"><div class="step-num">6</div><div class="step-content"><b>Pagos</b><p>Settings → Payments → Shopify Payments + PayPal</p></div></div>
-      <div class="step-item"><div class="step-num">7</div><div class="step-content"><b>Envío</b><p>Settings → Shipping → zonas + "Free over $X" o flat rate</p></div></div>
-      <div class="step-item"><div class="step-num">8</div><div class="step-content"><b>Lanzar</b><p>Dominio .com → quitar password → ¡LIVE! 🚀</p></div></div>
-    </div>
-  </div>
-  <div class="notes-card"><label>📝 Notas de tienda:</label><textarea data-note="tienda" placeholder="Nombre: ___&#10;Dominio: ___.com&#10;Tema: ___&#10;Colores: ___"></textarea></div>
-  <div class="links-card"><h4>🔗 Links de tienda</h4><div class="link-list" data-links="tienda"></div><div class="add-link-form"><input name="label" placeholder="Nombre" data-linkgroup="tienda"><input name="url" placeholder="https://..." data-linkgroup="tienda"><button onclick="addLink('tienda',this)">+ Link</button></div></div>
-</div>
-
-<!-- ═══ PASO 4 ═══ -->
-<div class="section" id="s4">
-  <div class="section-header"><h2>🎨 Paso 4: Diseño con AI <span class="badge">Semana 3</span></h2>
-  <p>No necesitas ser diseñador. AI crea estampados, logos, mockups y fotos con modelos virtuales en minutos.</p></div>
-  <div class="card"><h3>✅ Tareas</h3>
-    <ul class="checklist" data-group="diseno">
-      <li data-task="d1"><div class="cb"></div><div class="task-text"><b>Crear logo</b> con Canva AI — PNG transparente</div></li>
-      <li data-task="d2"><div class="cb"></div><div class="task-text"><b>Diseñar 5-10 estampados</b> con Midjourney/Kittl</div></li>
-      <li data-task="d3"><div class="cb"></div><div class="task-text"><b>Generar mockups</b> con Printful Mockup Generator</div></li>
-      <li data-task="d4"><div class="cb"></div><div class="task-text"><b>Fotos modelo AI</b> — PicJam o WearView</div></li>
-      <li data-task="d5"><div class="cb"></div><div class="task-text"><b>Banner hero</b> para la tienda</div></li>
-      <li data-task="d6"><div class="cb"></div><div class="task-text"><b>Templates Instagram</b> — 5 diseños base</div></li>
-    </ul>
-  </div>
-  <div class="card"><h3>🎬 Videos</h3>
-    <div class="video-grid">
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=3kfs8TU3OG0" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/3kfs8TU3OG0/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Midjourney T-Shirt Design — Prompts que funcionan</h4><p>Prompts específicos para generar diseños print-ready profesionales.</p><a href="https://www.youtube.com/watch?v=3kfs8TU3OG0" target="_blank">▶️ Ver</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=Aj6MRX4kWCo" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/Aj6MRX4kWCo/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Kittl Tutorial — Diseños POD profesionales</h4><p>Diseños vectoriales, tipografías, arte listo para imprimir.</p><a href="https://www.youtube.com/watch?v=Aj6MRX4kWCo" target="_blank">▶️ Ver</a></div></div>
-    </div>
-  </div>
-  <div class="card"><h3>🛠️ Herramientas</h3>
-    <div class="tools-grid">
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">🤖</div><div><h4>Midjourney</h4><div class="price">$10/mes</div></div></div><p class="tool-desc">El MEJOR AI para estampados artísticos. Prompt → diseño pro en 60 seg.</p><a class="tool-link" href="https://www.midjourney.com" target="_blank">→ Unirse</a></div>
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">🎨</div><div><h4>Kittl</h4><div class="price">Gratis / $15/mes</div></div></div><p class="tool-desc">Todo-en-uno POD: diseños, tipografías, vectores print-ready.</p><a class="tool-link" href="https://www.kittl.com" target="_blank">→ Probar</a></div>
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">🖌️</div><div><h4>Canva AI</h4><div class="price">Gratis / $13/mes</div></div></div><p class="tool-desc">Magic Studio: imágenes, logos, posts. El más fácil.</p><a class="tool-link" href="https://www.canva.com" target="_blank">→ Abrir</a></div>
-      <div class="tool-card"><div class="tool-top"><div class="tool-icon">📸</div><div><h4>PicJam AI</h4><div class="price">Gratis</div></div></div><p class="tool-desc">Sube prenda → fotos con modelos AI sin fotógrafo.</p><a class="tool-link" href="https://www.picjam.ai" target="_blank">→ Probar</a></div>
-    </div>
-  </div>
-  <div class="notes-card"><label>📝 Ideas y prompts:</label><textarea data-note="diseno" placeholder="Prompts Midjourney:&#10;/imagine ___&#10;Colores marca: ___"></textarea></div>
-  <div class="links-card"><h4>🔗 Inspiración</h4><div class="link-list" data-links="diseno"></div><div class="add-link-form"><input name="label" placeholder="Nombre" data-linkgroup="diseno"><input name="url" placeholder="https://..." data-linkgroup="diseno"><button onclick="addLink('diseno',this)">+ Link</button></div></div>
-</div>
-
-<!-- ═══ PASO 5 ═══ -->
-<div class="section" id="s5">
-  <div class="section-header"><h2>📣 Paso 5: Marketing <span class="badge">Semana 4-5</span></h2>
-  <p>Instagram/TikTok = motor de ventas. Estrategia: contenido orgánico → los mejores posts → ads pagados. ManyChat automatiza ventas por DM.</p></div>
-  <div class="card"><h3>✅ Tareas</h3>
-    <ul class="checklist" data-group="marketing">
-      <li data-task="m1"><div class="cb"></div><div class="task-text"><b>Instagram Business</b> — bio, foto, link tienda</div></li>
-      <li data-task="m2"><div class="cb"></div><div class="task-text"><b>TikTok Business</b> — mismo branding</div></li>
-      <li data-task="m3"><div class="cb"></div><div class="task-text"><b>9-12 posts iniciales</b> para llenar el feed</div></li>
-      <li data-task="m4"><div class="cb"></div><div class="task-text"><b>5 Reels</b> — unboxing, outfits, try-on</div></li>
-      <li data-task="m5"><div class="cb"></div><div class="task-text"><b>Later/Metricool</b> para programar posts</div></li>
-      <li data-task="m6"><div class="cb"></div><div class="task-text"><b>ManyChat</b> — "comenta LINK" → DM auto</div></li>
-      <li data-task="m7"><div class="cb"></div><div class="task-text"><b>Klaviyo</b> — email bienvenida + carrito abandonado</div></li>
-      <li data-task="m8"><div class="cb"></div><div class="task-text"><b>Primer ad $5-10/día</b> — Reel ganador → ad</div></li>
-      <li data-task="m9"><div class="cb"></div><div class="task-text"><b>Analizar métricas</b> semana 1 y ajustar</div></li>
-    </ul>
-  </div>
-  <div class="card"><h3>🎬 Videos</h3>
-    <div class="video-grid">
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=Lq1rJOFaaZA" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/Lq1rJOFaaZA/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>ManyChat — DMs automáticos para ventas</h4><p>"Comenta LINK" → DM con link de producto. 70-90% open rate.</p><a href="https://www.youtube.com/watch?v=Lq1rJOFaaZA" target="_blank">▶️ Ver</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=K4TOrB7at0Y" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/K4TOrB7at0Y/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>CapCut — Reels de ropa profesionales gratis</h4><p>Templates virales, transiciones, auto-captions, música.</p><a href="https://www.youtube.com/watch?v=K4TOrB7at0Y" target="_blank">▶️ Ver</a></div></div>
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=RWe6rPGAJOo" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/RWe6rPGAJOo/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>Facebook/Instagram Ads — Guía completa</h4><p>Crear campaña, targeting, $5/día, analizar, escalar.</p><a href="https://www.youtube.com/watch?v=RWe6rPGAJOo" target="_blank">▶️ Ver</a></div></div>
-    </div>
-  </div>
-  <div class="card"><h3>📋 Estrategia probada</h3>
-    <div class="steps-visual">
-      <div class="step-item"><div class="step-num">1</div><div class="step-content"><b>Orgánico 2-3 semanas</b><p>1 Reel/día mostrando ropa. Hooks: "POV: encontraste la hoodie perfecta"</p></div></div>
-      <div class="step-item"><div class="step-num">2</div><div class="step-content"><b>ManyChat en cada post</b><p>CTA: "Comenta QUIERO" → DM automático con link de compra</p></div></div>
-      <div class="step-item"><div class="step-num">3</div><div class="step-content"><b>Identificar winners</b><p>Los posts con más likes/guardados = tus ganadores</p></div></div>
-      <div class="step-item"><div class="step-num">4</div><div class="step-content"><b>Convertir en ads</b><p>Reels ganadores → anuncios pagados Meta/TikTok. $5-10/día</p></div></div>
-      <div class="step-item"><div class="step-num">5</div><div class="step-content"><b>Escalar</b><p>ROAS >2x → duplicar presupuesto. No funciona → probar otro creative</p></div></div>
-    </div>
-  </div>
-  <div class="tools-grid" style="margin:16px 0;">
-    <div class="tool-card"><div class="tool-top"><div class="tool-icon">💬</div><div><h4>ManyChat</h4><div class="price">Gratis / 1000 contactos</div></div></div><p class="tool-desc">Auto-DM cuando comentan. Arma secreta para ventas.</p><a class="tool-link" href="https://manychat.com" target="_blank">→ Gratis</a></div>
-    <div class="tool-card"><div class="tool-top"><div class="tool-icon">🎬</div><div><h4>CapCut</h4><div class="price">GRATIS</div></div></div><p class="tool-desc">Editor #1 para Reels. Templates, captions, efectos.</p><a class="tool-link" href="https://www.capcut.com" target="_blank">→ Descargar</a></div>
-    <div class="tool-card"><div class="tool-top"><div class="tool-icon">📧</div><div><h4>Klaviyo</h4><div class="price">Gratis / 250 contactos</div></div></div><p class="tool-desc">Emails AI. Carritos abandonados automáticos. +28% revenue.</p><a class="tool-link" href="https://www.klaviyo.com" target="_blank">→ Registrarse</a></div>
-  </div>
-  <div class="notes-card"><label>📝 Mi marketing:</label><textarea data-note="marketing" placeholder="Instagram: @___&#10;Frecuencia: ___/semana&#10;ManyChat keyword: ___&#10;Presupuesto ads: $___/semana"></textarea></div>
-  <div class="links-card"><h4>🔗 Links marketing</h4><div class="link-list" data-links="marketing"></div><div class="add-link-form"><input name="label" placeholder="Nombre" data-linkgroup="marketing"><input name="url" placeholder="https://..." data-linkgroup="marketing"><button onclick="addLink('marketing',this)">+ Link</button></div></div>
-</div>
-
-<!-- ═══ PASO 6 ═══ -->
-<div class="section" id="s6">
-  <div class="section-header"><h2>⚙️ Paso 6: Automatizar <span class="badge">Semana 5+</span></h2>
-  <p>Cuando tengas ventas, automatiza para operar como equipo de 5 siendo solo tú.</p></div>
-  <div class="card"><h3>✅ Tareas</h3>
-    <ul class="checklist" data-group="auto">
-      <li data-task="a1"><div class="cb"></div><div class="task-text"><b>AutoDS o DSers</b> — pedidos automáticos</div></li>
-      <li data-task="a2"><div class="cb"></div><div class="task-text"><b>Gorgias AI</b> — soporte automático (67% tickets)</div></li>
-      <li data-task="a3"><div class="cb"></div><div class="task-text"><b>Klaviyo flows</b> — bienvenida + carrito + post-compra</div></li>
-      <li data-task="a4"><div class="cb"></div><div class="task-text"><b>Tracking automático</b> — updates envío sin ti</div></li>
-    </ul>
-  </div>
-  <div class="card"><h3>🎬 Video</h3>
-    <div class="video-grid">
-      <div class="video-card"><a href="https://www.youtube.com/watch?v=zy9f9kRBpMo" target="_blank"><div class="thumb"><img src="https://img.youtube.com/vi/zy9f9kRBpMo/mqdefault.jpg"><div class="play">▶</div></div></a><div class="vid-body"><h4>AutoDS — Automatizar dropshipping completo</h4><p>Importar, fulfillment auto, pricing, tracking. All-in-one.</p><a href="https://www.youtube.com/watch?v=zy9f9kRBpMo" target="_blank">▶️ Ver</a></div></div>
-    </div>
-  </div>
-  <div class="tools-grid" style="margin:16px 0;">
-    <div class="tool-card"><div class="tool-top"><div class="tool-icon">🤖</div><div><h4>AutoDS</h4><div class="price">$26/mes</div></div></div><p class="tool-desc">All-in-one: productos, precios, pedidos, tracking automático.</p><a class="tool-link" href="https://www.autods.com" target="_blank">→ Probar</a></div>
-    <div class="tool-card"><div class="tool-top"><div class="tool-icon">🔗</div><div><h4>DSers</h4><div class="price">Gratis / $19.9/mes</div></div></div><p class="tool-desc">App oficial AliExpress. 100+ pedidos con 1 click.</p><a class="tool-link" href="https://www.dsers.com" target="_blank">→ Instalar</a></div>
-    <div class="tool-card"><div class="tool-top"><div class="tool-icon">💬</div><div><h4>Gorgias AI</h4><div class="price">$10/mes</div></div></div><p class="tool-desc">Soporte AI. 67% tickets auto. 4h → 38min respuesta.</p><a class="tool-link" href="https://www.gorgias.com" target="_blank">→ Probar</a></div>
-  </div>
-  <div class="notes-card"><label>📝 Automatizaciones:</label><textarea data-note="auto" placeholder="Apps: ___&#10;Flows activos: ___"></textarea></div>
-</div>
-
-<!-- ═══ PRESUPUESTO ═══ -->
-<div class="section" id="s7">
-  <div class="section-header"><h2>💰 Presupuesto</h2></div>
-  <div class="card"><h3>🟢 Stack Mínimo (para empezar)</h3>
-    <table class="budget-table">
-      <tr><td>Shopify (3 meses x $1)</td><td class="cost" style="text-align:right;color:var(--green)">$3</td></tr>
-      <tr><td>Dominio .com</td><td class="cost" style="text-align:right;color:var(--green)">$12</td></tr>
-      <tr><td>Proveedor (CJ/Printify gratis)</td><td class="cost" style="text-align:right;color:var(--green)">$0</td></tr>
-      <tr><td>Canva + CapCut + ChatGPT gratis</td><td class="cost" style="text-align:right;color:var(--green)">$0</td></tr>
-      <tr><td>Later + ManyChat gratis</td><td class="cost" style="text-align:right;color:var(--green)">$0</td></tr>
-      <tr><td>Ads iniciales</td><td class="cost" style="text-align:right;color:var(--yellow)">$50-150</td></tr>
-      <tr class="total"><td>TOTAL MES 1</td><td class="cost" style="text-align:right;color:var(--yellow)">~$65-165</td></tr>
-    </table>
-  </div>
-  <div class="card"><h3>🟣 Stack Completo (cuando escales)</h3>
-    <table class="budget-table">
-      <tr><td>Shopify Basic</td><td class="cost" style="text-align:right;color:var(--purple)">$39/mes</td></tr>
-      <tr><td>AutoDS Pro</td><td class="cost" style="text-align:right;color:var(--purple)">$26/mes</td></tr>
-      <tr><td>Midjourney + Kittl</td><td class="cost" style="text-align:right;color:var(--purple)">$25/mes</td></tr>
-      <tr><td>Later + Flick + ManyChat</td><td class="cost" style="text-align:right;color:var(--purple)">$50/mes</td></tr>
-      <tr><td>Klaviyo + Gorgias</td><td class="cost" style="text-align:right;color:var(--purple)">$30/mes</td></tr>
-      <tr><td>Ads Meta + TikTok</td><td class="cost" style="text-align:right;color:var(--yellow)">$150-300/mes</td></tr>
-      <tr class="total"><td>TOTAL MENSUAL</td><td class="cost" style="text-align:right;color:var(--yellow)">~$320-470</td></tr>
-    </table>
-  </div>
-  <div class="tip"><span class="tip-icon">💡</span>Empieza con $65. Solo paga premium cuando tengas ventas recurrentes.</div>
-  <div class="notes-card"><label>📝 Mi presupuesto:</label><textarea data-note="costos" placeholder="Presupuesto: $___&#10;Gastos mes: $___&#10;Ventas mes: $___&#10;Profit: $___"></textarea></div>
-</div>
-
-<!-- ═══ CALCULADORA ═══ -->
-<div class="section" id="s8">
-  <div class="section-header"><h2>🧮 Calculadora de Márgenes</h2>
-  <p>Calcula cuánto ganas por cada producto vendido.</p></div>
-  <div class="calculator">
-    <h4>💵 Calcular profit por producto</h4>
-    <div class="calc-row"><label>Precio de venta:</label><input type="number" id="calcPrice" placeholder="39.99" oninput="calcMargin()"><span style="color:var(--text3);font-size:12px">USD</span></div>
-    <div class="calc-row"><label>Costo producto:</label><input type="number" id="calcCost" placeholder="12.00" oninput="calcMargin()"><span style="color:var(--text3);font-size:12px">USD</span></div>
-    <div class="calc-row"><label>Costo envío:</label><input type="number" id="calcShip" placeholder="4.00" oninput="calcMargin()"><span style="color:var(--text3);font-size:12px">USD</span></div>
-    <div class="calc-row"><label>Costo ads/venta:</label><input type="number" id="calcAds" placeholder="8.00" oninput="calcMargin()"><span style="color:var(--text3);font-size:12px">USD (estimado)</span></div>
-    <div class="calc-result" id="calcResult">Ingresa valores arriba para calcular...</div>
-  </div>
-  <div class="calculator" style="margin-top:14px;">
-    <h4>📊 Proyección mensual</h4>
-    <div class="calc-row"><label>Ventas/día estimadas:</label><input type="number" id="calcDaily" placeholder="3" oninput="calcMonthly()"></div>
-    <div class="calc-result" id="calcMonthly">Ingresa ventas diarias...</div>
-  </div>
-</div>
-
-<!-- ═══ MI PROGRESO ═══ -->
-<div class="section" id="s9">
-  <div class="section-header"><h2>📁 Mi Progreso</h2>
-  <p>Tu diario del proyecto. Todo se guarda en el navegador automáticamente.</p></div>
-  <div class="notes-card"><label>📝 Diario (escribe tu avance día a día):</label><textarea data-note="diario" style="min-height:150px;" placeholder="Día 1: Investigué nichos en Google Trends...&#10;Día 2: Elegí streetwear oversized...&#10;Día 3: Me registré en Shopify...&#10;&#10;👆 Escribe cada día que avances"></textarea></div>
-  <div class="links-card"><h4>🔗 Links importantes</h4><div class="link-list" data-links="general"></div><div class="add-link-form"><input name="label" placeholder="Nombre" data-linkgroup="general"><input name="url" placeholder="https://..." data-linkgroup="general"><button onclick="addLink('general',this)">+ Link</button></div></div>
-  <div class="custom-section">
-    <h4>➕ Mis tareas personalizadas:</h4>
-    <div id="customTasks"></div>
-    <div class="add-row"><input id="newTaskInput" placeholder="Nueva tarea..." onkeypress="if(event.key==='Enter')addCT()"><button onclick="addCT()">+ Agregar</button></div>
-  </div>
-</div>
-
 </main>
 
-<!-- FAB BUTTONS -->
-<div class="fab">
-  <button class="fab-save" onclick="saveAll()" title="Guardar">💾</button>
-  <button class="fab-export" onclick="exportData()" title="Exportar backup">📥</button>
-  <button class="fab-top" onclick="importData()" title="Importar backup" style="background:var(--yellow);color:#000;">📂</button>
-  <button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir arriba">⬆</button>
-</div>
-<div class="toast" id="toast"></div>
-<div class="confetti-container" id="confetti"></div>
-
+<div class="confetti-container" id="confettiContainer"></div>
 <script>
-let state={tasks:{},notes:{},links:{},customTasks:[],lastSave:null};
-const STORAGE_KEY='dropguia_v3';
-
-// Load
-function load(){const s=localStorage.getItem(STORAGE_KEY);if(s)try{state=JSON.parse(s)}catch(e){} renderAll();}
-
-// Save
-function saveAll(){state.lastSave=new Date().toLocaleString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));showToast('💾 Guardado');updateProgress();}
-let saveT;function autoSave(){clearTimeout(saveT);saveT=setTimeout(()=>{state.lastSave=new Date().toLocaleString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));updateProgress();},800);}
-
-// Render
-function renderAll(){
-  document.querySelectorAll('.checklist li').forEach(li=>{if(state.tasks[li.dataset.task])li.classList.add('checked');});
-  document.querySelectorAll('[data-note]').forEach(ta=>{if(state.notes[ta.dataset.note])ta.value=state.notes[ta.dataset.note];});
-  Object.keys(state.links||{}).forEach(g=>renderLinks(g));
-  renderCT();updateProgress();
-}
-
-// Checkboxes
-document.querySelectorAll('.checklist li').forEach(li=>{
-  li.addEventListener('click',function(){
-    this.classList.toggle('checked');
-    state.tasks[this.dataset.task]=this.classList.contains('checked');
-    autoSave();
-    checkSectionComplete(this.closest('[data-group]')?.dataset.group);
-  });
-});
-
-// Notes
-document.querySelectorAll('[data-note]').forEach(ta=>{ta.addEventListener('input',function(){state.notes[this.dataset.note]=this.value;autoSave();});});
-
-// Links
-function addLink(g,btn){const f=btn.parentElement;const l=f.querySelector('[name="label"]').value.trim();const u=f.querySelector('[name="url"]').value.trim();if(!u)return;if(!state.links[g])state.links[g]=[];state.links[g].push({label:l||u,url:u});f.querySelector('[name="label"]').value='';f.querySelector('[name="url"]').value='';renderLinks(g);autoSave();}
-function renderLinks(g){const el=document.querySelector(`[data-links="${g}"]`);if(!el||!state.links[g])return;el.innerHTML=state.links[g].map((l,i)=>`<div class="link-item"><a href="${l.url}" target="_blank">${l.label}</a><span class="del-link" onclick="delLink('${g}',${i})">✕</span></div>`).join('');}
-function delLink(g,i){state.links[g].splice(i,1);renderLinks(g);autoSave();}
-
-// Custom Tasks
-function addCT(){const inp=document.getElementById('newTaskInput');if(!inp.value.trim())return;state.customTasks.push({text:inp.value.trim(),done:false});inp.value='';renderCT();autoSave();}
-function renderCT(){const el=document.getElementById('customTasks');el.innerHTML=(state.customTasks||[]).map((t,i)=>`<div class="ci" style="${t.done?'text-decoration:line-through;opacity:0.4':''}"><span onclick="togCT(${i})" style="cursor:pointer">${t.done?'☑️':'⬜'}</span><span>${t.text}</span><span class="del-ci" onclick="delCT(${i})">✕</span></div>`).join('');}
-function togCT(i){state.customTasks[i].done=!state.customTasks[i].done;renderCT();autoSave();}
-function delCT(i){state.customTasks.splice(i,1);renderCT();autoSave();}
-
-// Progress
-function updateProgress(){
-  const all=document.querySelectorAll('.checklist li');const ck=document.querySelectorAll('.checklist li.checked');
-  const cd=(state.customTasks||[]).filter(t=>t.done).length;const ct=(state.customTasks||[]).length;
-  const total=all.length+ct,done=ck.length+cd;const pct=total?Math.round(done/total*100):0;
-  document.getElementById('headerPct').textContent=pct+'%';
-  document.getElementById('headerFill').style.width=pct+'%';
-  // Update sidebar counts
-  ['nicho','proveedor','tienda','diseno','marketing','auto'].forEach(g=>{
-    const items=document.querySelectorAll(`[data-group="${g}"] li`);
-    const checked=document.querySelectorAll(`[data-group="${g}"] li.checked`);
-    const el=document.querySelector(`[data-navpct="${g}"]`);
-    if(el)el.textContent=checked.length+'/'+items.length;
-  });
-}
-
-// Section complete check + confetti
-function checkSectionComplete(group){
-  if(!group)return;
-  const items=document.querySelectorAll(`[data-group="${group}"] li`);
-  const checked=document.querySelectorAll(`[data-group="${group}"] li.checked`);
-  if(items.length>0&&items.length===checked.length)fireConfetti();
-}
-
-// Confetti
-function fireConfetti(){
-  const container=document.getElementById('confetti');
-  const colors=['#4ade80','#a78bfa','#f87171','#facc15','#38bdf8','#fb923c'];
-  for(let i=0;i<50;i++){
-    const c=document.createElement('div');c.className='confetti';
-    c.style.left=Math.random()*100+'%';c.style.background=colors[Math.floor(Math.random()*colors.length)];
-    c.style.animationDelay=Math.random()*0.5+'s';c.style.width=(Math.random()*8+5)+'px';c.style.height=(Math.random()*8+5)+'px';
-    container.appendChild(c);setTimeout(()=>c.remove(),3000);
+// ===== DATA =====
+const LEVELS = [
+  {
+    id: 'nicho', num: 1, title: 'Nicho', icon: '🎯',
+    desc: 'Encuentra tu micro-nicho rentable de ropa',
+    badge: '🎯 Nicho elegido',
+    lesson: 'Tu nicho es la base de todo. No vendas "ropa" en general — eso es un océano rojo. Enfócate en un micro-nicho: ropa streetwear para skaters, gym wear minimalista, ropa cottagecore, etc. Usa Google Trends para verificar si el interés va en subida. Revisa TikTok y Pinterest para ver qué estilos están trending. Antes de elegir nombre, verifica que el dominio .com y el @ de Instagram estén disponibles.',
+    video: 'https://www.youtube.com/watch?v=nicho-dropshipping',
+    tools: [
+      { name: 'Google Trends', price: 'Gratis', desc: 'Ver demanda y tendencias de búsqueda', link: 'https://trends.google.com' },
+      { name: 'Sell The Trend', price: '$40/mes', desc: 'Descubre productos ganadores y nichos', link: 'https://www.sellthetrend.com' },
+      { name: 'PiPiAds', price: '$77/mes', desc: 'Espía ads ganadores en TikTok', link: 'https://www.pipiads.com' }
+    ],
+    checklist: ['Investigar 5 micro-nichos en Google Trends', 'Revisar hashtags en TikTok/Pinterest', 'Elegir 1 nicho con demanda creciente', 'Verificar dominio .com disponible', 'Verificar @ de Instagram disponible', 'Definir nombre de marca'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Qué herramienta gratuita te permite ver si un nicho tiene demanda creciente?', opts: ['PiPiAds','Google Trends','AutoDS','Klaviyo'], correct: 1 },
+      { q: '¿Cuál es mejor estrategia para elegir nicho?', opts: ['Vender ropa para todos','Enfocarte en un micro-nicho específico','Copiar exactamente a un competidor','Elegir el más barato'], correct: 1 },
+      { q: '¿Qué debes verificar antes de elegir nombre de marca?', opts: ['Que suene bonito','Que el .com y @ de Instagram estén disponibles','Que sea largo','Que tenga números'], correct: 1 }
+    ]
+  },
+  {
+    id: 'proveedores', num: 2, title: 'Proveedores', icon: '📦',
+    desc: 'Conecta con los mejores proveedores de ropa',
+    badge: '📦 Proveedor listo',
+    lesson: 'Tienes dos caminos: Print-on-Demand (POD) para crear tu marca con diseños propios, o dropshipping tradicional con catálogo existente. POD (Printful, Printify) es ideal si quieres marca propia. CJDropshipping tiene el catálogo más grande de ropa trending gratis. Spocket conecta proveedores con envío rápido. SIEMPRE pide muestras antes de vender para verificar calidad real.',
+    video: 'https://www.youtube.com/watch?v=proveedores-drop',
+    tools: [
+      { name: 'Printful', price: 'Gratis', desc: 'POD premium con mockups profesionales', link: 'https://www.printful.com' },
+      { name: 'Printify', price: 'Gratis/$29', desc: 'POD con red de proveedores globales', link: 'https://www.printify.com' },
+      { name: 'CJDropshipping', price: 'Gratis', desc: 'Catálogo masivo de ropa trending', link: 'https://www.cjdropshipping.com' },
+      { name: 'Spocket', price: '$39/mes', desc: 'Proveedores con envío rápido US/EU', link: 'https://www.spocket.co' }
+    ],
+    checklist: ['Decidir entre POD y dropshipping tradicional', 'Crear cuenta en 2-3 proveedores', 'Comparar precios y tiempos de envío', 'Pedir muestras de 3-5 productos', 'Evaluar calidad de muestras', 'Elegir proveedor principal'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Cuál modelo es mejor si quieres crear tu propia marca de ropa?', opts: ['Dropshipping tradicional','Print-on-Demand','Comprar al mayoreo','Hacer la ropa tú mismo'], correct: 1 },
+      { q: '¿Qué proveedor es GRATIS y tiene el catálogo más grande de ropa trending?', opts: ['Spocket','Printful','CJDropshipping','Zendrop'], correct: 2 },
+      { q: '¿Por qué debes pedir muestras antes de vender?', opts: ['Para tener ropa gratis','Para verificar la calidad real','Para revenderlas','No es necesario'], correct: 1 }
+    ]
+  },
+  {
+    id: 'tienda', num: 3, title: 'Tienda', icon: '🏪',
+    desc: 'Crea tu tienda online profesional',
+    badge: '🏪 Tienda live',
+    lesson: 'Shopify es el estándar para dropshipping — actualmente ofrece $1/mes por 3 meses para empezar. Storebuild.ai puede crear una tienda completa con AI en 5 minutos (tema, productos, páginas legales). Asegúrate de tener: página de inicio atractiva, páginas de producto con buenas fotos, política de envío clara, y pasarela de pago configurada. Siempre haz un pedido de prueba antes de lanzar.',
+    video: 'https://www.youtube.com/watch?v=tienda-shopify',
+    tools: [
+      { name: 'Shopify', price: '$1-39/mes', desc: 'Plataforma #1 para tiendas online', link: 'https://www.shopify.com' },
+      { name: 'Storebuild.ai', price: '$19', desc: 'Crea tienda Shopify completa con AI en 5 min', link: 'https://www.storebuild.ai' }
+    ],
+    checklist: ['Crear cuenta Shopify ($1/mes oferta)', 'Elegir o generar tema con AI', 'Importar productos del proveedor', 'Configurar pasarela de pago', 'Crear páginas legales', 'Hacer pedido de prueba completo', 'Configurar dominio personalizado'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Cuál es la oferta actual de Shopify para empezar?', opts: ['$39/mes','Gratis siempre','$1/mes por 3 meses','$100/mes'], correct: 2 },
+      { q: '¿Qué hace Storebuild.ai?', opts: ['Diseña ropa','Crea una tienda Shopify completa con AI en 5 min','Procesa pedidos','Hace marketing'], correct: 1 },
+      { q: '¿Cuál es el último paso antes de lanzar tu tienda?', opts: ['Elegir colores','Hacer un pedido de prueba','Agregar 100 productos','Comprar ads'], correct: 1 }
+    ]
+  },
+  {
+    id: 'diseno', num: 4, title: 'Diseño', icon: '🎨',
+    desc: 'Crea diseños y contenido visual irresistible',
+    badge: '🎨 Primer diseño',
+    lesson: 'Midjourney es la mejor AI para crear estampados artísticos únicos — genera diseños que nadie más tiene. Kittl es perfecto para layouts de camisetas con templates pro. Canva sirve para mockups y contenido de redes. PicJam AI genera fotos con modelos virtuales sin necesidad de fotógrafo. Para Printful, exporta siempre en 300 DPI / 4000x4000px mínimo.',
+    video: 'https://www.youtube.com/watch?v=diseno-ai',
+    tools: [
+      { name: 'Midjourney', price: '$10/mes', desc: 'AI #1 para estampados artísticos únicos', link: 'https://www.midjourney.com' },
+      { name: 'Kittl', price: 'Gratis/$15', desc: 'Editor de diseños con templates pro', link: 'https://www.kittl.com' },
+      { name: 'Canva', price: 'Gratis/$13', desc: 'Diseño gráfico y mockups fácil', link: 'https://www.canva.com' },
+      { name: 'PicJam', price: 'Gratis', desc: 'Genera fotos con modelos AI', link: 'https://www.picjam.ai' }
+    ],
+    checklist: ['Crear cuenta Midjourney', 'Generar 10 diseños para tu nicho', 'Editar diseños en Kittl/Canva', 'Exportar en 300 DPI / 4000x4000px', 'Subir diseños a proveedor POD', 'Generar fotos con modelos AI (PicJam)', 'Crear mockups para la tienda'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Cuál AI es la MEJOR para crear estampados artísticos?', opts: ['Canva','Midjourney','Later','ManyChat'], correct: 1 },
+      { q: '¿Qué hace PicJam AI?', opts: ['Programa posts','Genera fotos con modelos AI sin fotógrafo','Procesa pedidos','Investiga nichos'], correct: 1 },
+      { q: '¿En qué resolución debes exportar diseños para Printful?', opts: ['72 DPI','150 DPI','300 DPI / 4000x4000px','No importa'], correct: 2 }
+    ]
+  },
+  {
+    id: 'marketing', num: 5, title: 'Marketing', icon: '📣',
+    desc: 'Lanza tu marketing orgánico y de pago',
+    badge: '📣 Primer post',
+    lesson: 'La estrategia probada: empieza con contenido orgánico (Reels, TikToks), identifica qué posts funcionan mejor, y convierte esos en ads pagados. Xyla AI publica automáticamente en 6 redes sociales desde tu tienda. Predis.ai genera contenido con AI. ManyChat envía DMs automáticos cuando alguien comenta en tus posts. CapCut es gratis y la mejor app para editar Reels/TikToks. Klaviyo maneja email marketing gratis hasta 250 contactos.',
+    video: 'https://www.youtube.com/watch?v=marketing-drop',
+    tools: [
+      { name: 'Xyla AI', price: '$19/mes', desc: 'Publica en 6 redes automáticamente', link: 'https://www.xyla.ai' },
+      { name: 'Predis.ai', price: '$32/mes', desc: 'Genera contenido de redes con AI', link: 'https://www.predis.ai' },
+      { name: 'ManyChat', price: 'Gratis', desc: 'DMs automáticos en Instagram', link: 'https://www.manychat.com' },
+      { name: 'CapCut', price: 'Gratis', desc: 'Editor de video #1 para Reels/TikTok', link: 'https://www.capcut.com' },
+      { name: 'Klaviyo', price: 'Gratis', desc: 'Email marketing (gratis hasta 250)', link: 'https://www.klaviyo.com' }
+    ],
+    checklist: ['Crear cuentas en Instagram y TikTok', 'Configurar Xyla AI para autopublicación', 'Crear 10 Reels/TikToks con CapCut', 'Configurar ManyChat para DMs automáticos', 'Publicar contenido 1x/día por 2 semanas', 'Identificar posts con mejor engagement', 'Convertir mejores posts en ads pagados', 'Configurar Klaviyo para emails'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Qué herramienta publica contenido de tu tienda en 6 redes automáticamente?', opts: ['ManyChat','Xyla AI','Klaviyo','Google Trends'], correct: 1 },
+      { q: '¿Qué hace ManyChat?', opts: ['Diseña ropa','Envía DMs automáticos cuando alguien comenta','Crea tiendas','Edita videos'], correct: 1 },
+      { q: '¿Cuál es la estrategia probada para ads?', opts: ['Gastar $500 el día 1','Contenido orgánico → mejores posts → convertir en ads','Solo hacer ads sin contenido','No hacer ads nunca'], correct: 1 },
+      { q: '¿Qué app es GRATIS y la mejor para editar Reels?', opts: ['Predis.ai','Midjourney','CapCut','Shopify'], correct: 2 }
+    ]
+  },
+  {
+    id: 'automatizar', num: 6, title: 'Automatizar', icon: '🤖',
+    desc: 'Pon tu negocio en autopilot',
+    badge: '🤖 Full autopilot',
+    lesson: 'El objetivo final: que tu negocio funcione con 10-20 minutos diarios de tu tiempo. AutoDS importa productos, ajusta precios automáticamente y procesa pedidos sin intervención. DSers es la alternativa gratuita para fulfillment. Gorgias AI resuelve el 67% de tickets de soporte sin intervención humana. Con el stack completo automatizado, tu trabajo es solo revisar métricas y crear contenido nuevo.',
+    video: 'https://www.youtube.com/watch?v=automatizar-drop',
+    tools: [
+      { name: 'AutoDS', price: '$26/mes', desc: 'Importa productos, precios auto, pedidos auto', link: 'https://www.autods.com' },
+      { name: 'DSers', price: 'Gratis/$20', desc: 'Fulfillment automático para AliExpress', link: 'https://www.dsers.com' },
+      { name: 'Gorgias', price: '$10/mes', desc: 'AI support - resuelve 67% de tickets sola', link: 'https://www.gorgias.com' }
+    ],
+    checklist: ['Instalar AutoDS o DSers en Shopify', 'Configurar reglas de precio automáticas', 'Activar fulfillment automático', 'Instalar Gorgias para soporte AI', 'Configurar respuestas automáticas', 'Establecer rutina diaria de 15 min', 'Crear dashboard de métricas clave'],
+    videos: ['https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg', 'https://img.youtube.com/vi/ScMzIvxBSi4/mqdefault.jpg'],
+    quiz: [
+      { q: '¿Qué hace AutoDS?', opts: ['Diseña logos','Importa productos, precios auto, pedidos automáticos','Publica en Instagram','Genera emails'], correct: 1 },
+      { q: '¿Qué porcentaje de tickets resuelve Gorgias AI sin intervención humana?', opts: ['10%','35%','67%','100%'], correct: 2 },
+      { q: '¿Cuánto tiempo diario necesitas con el stack autopilot completo?', opts: ['8 horas','4 horas','10-20 minutos','0 minutos'], correct: 2 }
+    ]
   }
-  showToast('🎉 ¡Sección completada!');
-}
+];
 
-// Toast
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+const RANKS = [
+  { name: 'Novato', min: 0 },
+  { name: 'Aprendiz', min: 100 },
+  { name: 'Builder', min: 250 },
+  { name: 'Seller', min: 500 },
+  { name: 'Pro', min: 800 },
+  { name: 'Magnate', min: 1200 }
+];
 
-// Theme
-function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('dropguia_theme',document.body.classList.contains('light')?'light':'dark');}
-if(localStorage.getItem('dropguia_theme')==='light')document.body.classList.add('light');
+const BADGES = LEVELS.map(l => l.badge);
 
-// Sidebar
-function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
-function navTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.getElementById('sidebar').classList.remove('open');}
+// ===== STATE =====
+let state = loadState();
 
-// Scroll animations
-const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
-document.querySelectorAll('.section').forEach(s=>observer.observe(s));
-
-// Active nav on scroll
-window.addEventListener('scroll',()=>{
-  const sections=document.querySelectorAll('.section');let current='';
-  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id;});
-  document.querySelectorAll('.nav-item').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current);});
-});
-
-// Calculator
-function calcMargin(){
-  const p=parseFloat(document.getElementById('calcPrice').value)||0;
-  const c=parseFloat(document.getElementById('calcCost').value)||0;
-  const s=parseFloat(document.getElementById('calcShip').value)||0;
-  const a=parseFloat(document.getElementById('calcAds').value)||0;
-  const profit=p-c-s-a;const margin=p>0?Math.round(profit/p*100):0;
-  document.getElementById('calcResult').innerHTML=profit>0?`✅ Profit por venta: <b>$${profit.toFixed(2)}</b> (margen ${margin}%)`:`❌ Pierdes $${Math.abs(profit).toFixed(2)} por venta. Sube precio o baja costos.`;
-  calcMonthly();
-}
-function calcMonthly(){
-  const p=parseFloat(document.getElementById('calcPrice').value)||0;
-  const c=parseFloat(document.getElementById('calcCost').value)||0;
-  const s=parseFloat(document.getElementById('calcShip').value)||0;
-  const a=parseFloat(document.getElementById('calcAds').value)||0;
-  const d=parseFloat(document.getElementById('calcDaily').value)||0;
-  const profit=(p-c-s-a)*d*30;const revenue=p*d*30;
-  document.getElementById('calcMonthly').innerHTML=d>0?`📊 ${d} ventas/día × 30 días = <b>$${revenue.toFixed(0)} revenue</b> → <b style="color:${profit>0?'var(--green)':'var(--red)'}">$${profit.toFixed(0)} profit/mes</b>`:'Ingresa ventas diarias...';
-}
-
-// Export
-function exportData(){const b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dropguia_backup.json';a.click();showToast('📥 Backup exportado');}
-
-// Import
-function importData(){
-  const input=document.createElement('input');input.type='file';input.accept='.json';
-  input.onchange=function(e){
-    const f=e.target.files[0];if(!f)return;
-    const reader=new FileReader();
-    reader.onload=function(ev){
-      try{
-        state=JSON.parse(ev.target.result);
-        localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-        document.querySelectorAll('.checklist li').forEach(li=>{li.classList.toggle('checked',!!state.tasks[li.dataset.task]);});
-        document.querySelectorAll('[data-note]').forEach(ta=>{ta.value=state.notes[ta.dataset.note]||'';});
-        Object.keys(state.links||{}).forEach(g=>renderLinks(g));
-        renderCT();updateProgress();
-        showToast('✅ Backup importado correctamente');
-      }catch(err){showToast('❌ Error: archivo inválido');}
-    };
-    reader.readAsText(f);
+function defaultState() {
+  return {
+    xp: 0,
+    completedLevels: [],
+    quizScores: {},
+    videosWatched: [],
+    badges: [],
+    streak: 0,
+    lastVisit: null,
+    notes: {},
+    checklists: {},
+    currentMode: 'guide'
   };
-  input.click();
 }
 
-// Link enter key
-document.querySelectorAll('.add-link-form input[name="url"]').forEach(i=>{i.addEventListener('keypress',e=>{if(e.key==='Enter')i.parentElement.querySelector('button').click();});});
+function loadState() {
+  try {
+    const s = localStorage.getItem('dropguia_state');
+    return s ? { ...defaultState(), ...JSON.parse(s) } : defaultState();
+  } catch(e) { return defaultState(); }
+}
 
-// Init
-load();
+function saveState() {
+  localStorage.setItem('dropguia_state', JSON.stringify(state));
+}
 
-// Register Service Worker (PWA)
+function addXP(amount) {
+  state.xp += amount;
+  saveState();
+  updateUI();
+  showXPPopup('+' + amount + ' XP');
+}
+
+function showXPPopup(text) {
+  const popup = document.createElement('div');
+  popup.className = 'xp-popup';
+  popup.textContent = text;
+  document.body.appendChild(popup);
+  setTimeout(() => popup.remove(), 1600);
+}
+
+function getRank(xp) {
+  let rank = RANKS[0];
+  for (const r of RANKS) { if (xp >= r.min) rank = r; }
+  return rank.name;
+}
+
+// ===== STREAK =====
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (state.lastVisit === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  if (state.lastVisit === yesterday) {
+    state.streak++;
+  } else if (state.lastVisit !== today) {
+    state.streak = 1;
+  }
+  state.lastVisit = today;
+  saveState();
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#4ade80','#fbbf24','#a78bfa','#60a5fa','#f87171','#fb923c'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.innerHTML = '', 4000);
+}
+
+// ===== UI =====
+function switchMode(mode) {
+  state.currentMode = mode;
+  saveState();
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 0 && mode === 'guide') || (i === 1 && mode === 'game'));
+  });
+  document.getElementById('guideMode').classList.toggle('active', mode === 'guide');
+  document.getElementById('gameMode').classList.toggle('active', mode === 'game');
+  if (mode === 'game') {
+    document.getElementById('levelDetail').style.display = 'none';
+    document.getElementById('levelsList').style.display = 'flex';
+    document.querySelector('.stats-bar').style.display = 'grid';
+    document.querySelector('.overall-progress').style.display = 'block';
+    document.querySelector('.badges-section').style.display = 'block';
+  }
+}
+
+function updateUI() {
+  document.getElementById('xpDisplay').textContent = state.xp + ' XP';
+  document.getElementById('rankDisplay').textContent = getRank(state.xp);
+  document.getElementById('streakVal').textContent = state.streak;
+  document.getElementById('levelsCompleted').textContent = state.completedLevels.length + '/6';
+  document.getElementById('totalXpStat').textContent = state.xp;
+  const pct = Math.round((state.completedLevels.length / 6) * 100);
+  document.getElementById('overallPct').textContent = pct;
+  document.getElementById('overallBar').style.width = pct + '%';
+  renderBadges();
+  renderLevels();
+}
+
+function renderBadges() {
+  const grid = document.getElementById('badgesGrid');
+  grid.innerHTML = BADGES.map(b =>
+    `<div class="badge-item ${state.badges.includes(b) ? 'earned' : ''}">${b}</div>`
+  ).join('');
+}
+
+function renderLevels() {
+  const list = document.getElementById('levelsList');
+  list.innerHTML = LEVELS.map((lvl, i) => {
+    const completed = state.completedLevels.includes(lvl.id);
+    const unlocked = i === 0 || state.completedLevels.includes(LEVELS[i-1].id);
+    const current = unlocked && !completed;
+    let cls = 'level-card';
+    if (completed) cls += ' completed';
+    else if (current) cls += ' current';
+    else if (!unlocked) cls += ' locked';
+    return `<div class="${cls}" onclick="${unlocked ? `openLevel('${lvl.id}')` : ''}">
+      <div class="level-num">NIVEL ${lvl.num}</div>
+      <div class="level-title">${lvl.icon} ${lvl.title}</div>
+      <div class="level-desc">${lvl.desc}</div>
+      ${unlocked && !completed ? `<div class="level-progress"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${getLevelProgress(lvl.id)}%"></div></div></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function getLevelProgress(id) {
+  const score = state.quizScores[id];
+  const watched = state.videosWatched.includes(id);
+  if (!score && !watched) return 0;
+  let pct = 0;
+  if (watched) pct += 30;
+  if (score) pct += 70 * (score.correct / score.total);
+  return Math.round(pct);
+}
+
+function openLevel(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  if (!lvl) return;
+  document.getElementById('levelsList').style.display = 'none';
+  document.querySelector('.stats-bar').style.display = 'none';
+  document.querySelector('.overall-progress').style.display = 'none';
+  document.querySelector('.badges-section').style.display = 'none';
+  const detail = document.getElementById('levelDetail');
+  detail.style.display = 'block';
+  detail.className = 'level-detail active fade-in';
+  const alreadyCompleted = state.completedLevels.includes(id);
+  detail.innerHTML = `
+    <button class="back-btn" onclick="closeLevel()">← Volver</button>
+    <div class="lesson-box">
+      <h3>${lvl.icon} Nivel ${lvl.num}: ${lvl.title}</h3>
+      <p>${lvl.lesson}</p>
+      <button class="video-btn" onclick="watchVideo('${id}')">▶️ Ver Video del Nivel ${state.videosWatched.includes(id) ? '(Visto ✓)' : ''}</button>
+    </div>
+    <div class="quiz-box">
+      <h3>🧠 Quiz - ${lvl.title}</h3>
+      <div id="quizContent_${id}"></div>
+      ${alreadyCompleted ? '<p style="color:var(--green);margin-top:10px;">✅ ¡Nivel completado!</p>' : ''}
+    </div>
+  `;
+  renderQuiz(id);
+}
+
+function closeLevel() {
+  document.getElementById('levelDetail').style.display = 'none';
+  document.getElementById('levelsList').style.display = 'flex';
+  document.querySelector('.stats-bar').style.display = 'grid';
+  document.querySelector('.overall-progress').style.display = 'block';
+  document.querySelector('.badges-section').style.display = 'block';
+  updateUI();
+}
+
+function watchVideo(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  if (!state.videosWatched.includes(id)) {
+    state.videosWatched.push(id);
+    addXP(20);
+  }
+  window.open(lvl.video, '_blank');
+}
+
+function renderQuiz(id) {
+  const lvl = LEVELS.find(l => l.id === id);
+  const container = document.getElementById('quizContent_' + id);
+  if (state.completedLevels.includes(id)) {
+    container.innerHTML = '<p style="color:var(--text-dim);font-size:0.85rem;">Ya completaste este quiz. ¡Buen trabajo!</p>';
+    return;
+  }
+  let html = '';
+  lvl.quiz.forEach((q, qi) => {
+    html += `<div class="quiz-question" id="qq_${id}_${qi}">
+      <p>${qi+1}. ${q.q}</p>
+      <div class="quiz-options">
+        ${q.opts.map((opt, oi) => `<div class="quiz-opt" data-level="${id}" data-q="${qi}" data-opt="${oi}" onclick="selectAnswer('${id}',${qi},${oi})">${opt}</div>`).join('')}
+      </div>
+    </div>`;
+  });
+  html += `<button class="quiz-submit" id="submitQuiz_${id}" onclick="submitQuiz('${id}')">✅ Verificar Respuestas</button>`;
+  container.innerHTML = html;
+}
+
+let selectedAnswers = {};
+
+function selectAnswer(levelId, qIndex, optIndex) {
+  if (!selectedAnswers[levelId]) selectedAnswers[levelId] = {};
+  selectedAnswers[levelId][qIndex] = optIndex;
+  // Highlight selected
+  const opts = document.querySelectorAll(`[data-level="${levelId}"][data-q="${qIndex}"]`);
+  opts.forEach((o, i) => {
+    o.style.border = i === optIndex ? '2px solid var(--green)' : '1px solid var(--border)';
+    o.style.background = i === optIndex ? 'var(--green-glow)' : 'var(--bg3)';
+  });
+  // Show submit button if all answered
+  const lvl = LEVELS.find(l => l.id === levelId);
+  const answered = Object.keys(selectedAnswers[levelId] || {}).length;
+  if (answered === lvl.quiz.length) {
+    document.getElementById('submitQuiz_' + levelId).style.display = 'inline-block';
+  }
+}
+
+function submitQuiz(levelId) {
+  const lvl = LEVELS.find(l => l.id === levelId);
+  const answers = selectedAnswers[levelId] || {};
+  let correct = 0;
+  lvl.quiz.forEach((q, qi) => {
+    const opts = document.querySelectorAll(`[data-level="${levelId}"][data-q="${qi}"]`);
+    opts.forEach(o => o.classList.add('disabled'));
+    const selected = answers[qi];
+    if (selected === q.correct) {
+      opts[selected].classList.add('correct');
+      correct++;
+    } else {
+      if (selected !== undefined) opts[selected].classList.add('wrong');
+      opts[q.correct].classList.add('correct');
+    }
+  });
+  // Award XP
+  const xpEarned = correct * 10;
+  state.quizScores[levelId] = { correct, total: lvl.quiz.length };
+  saveState();
+  if (xpEarned > 0) addXP(xpEarned);
+  // Check if level completed (all correct OR at least 70%)
+  const passPct = correct / lvl.quiz.length;
+  if (passPct >= 0.7 && !state.completedLevels.includes(levelId)) {
+    state.completedLevels.push(levelId);
+    state.badges.push(lvl.badge);
+    addXP(50);
+    saveState();
+    launchConfetti();
+    setTimeout(() => {
+      document.getElementById('submitQuiz_' + levelId).textContent = '🎉 ¡Nivel Completado! +50 XP';
+      document.getElementById('submitQuiz_' + levelId).style.background = 'var(--gold)';
+    }, 300);
+  } else if (passPct < 0.7) {
+    document.getElementById('submitQuiz_' + levelId).textContent = `${correct}/${lvl.quiz.length} — Necesitas 70% para pasar. Reintenta.`;
+    document.getElementById('submitQuiz_' + levelId).style.background = 'var(--red)';
+    document.getElementById('submitQuiz_' + levelId).style.display = 'inline-block';
+    // Allow retry after 2s
+    setTimeout(() => {
+      selectedAnswers[levelId] = {};
+      renderQuiz(levelId);
+    }, 2500);
+  }
+  document.getElementById('submitQuiz_' + levelId).style.display = 'inline-block';
+  document.getElementById('submitQuiz_' + levelId).disabled = true;
+}
+
+// ===== GUIDE MODE =====
+function renderGuide() {
+  const container = document.getElementById('guideAccordions');
+  container.innerHTML = LEVELS.map((lvl, i) => {
+    const savedChecks = state.checklists[lvl.id] || {};
+    const savedNotes = state.notes[lvl.id] || '';
+    return `<div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>${lvl.icon} Paso ${lvl.num}: ${lvl.title}</h3>
+        <span class="accordion-arrow">▼</span>
+      </div>
+      <div class="accordion-body">
+        <!-- Videos -->
+        <div class="section-title" style="margin-top:0">🎬 Videos</div>
+        <div class="videos-row">
+          ${lvl.videos.map((v, vi) => `<div class="video-thumb" onclick="window.open('${lvl.video}','_blank')"><img src="${v}" alt="Video ${vi+1}" loading="lazy"></div>`).join('')}
+        </div>
+        <!-- Tools -->
+        <div class="section-title">🛠️ Herramientas</div>
+        <div class="tools-grid">
+          ${lvl.tools.map(t => `<div class="tool-card">
+            <h4>${t.name}</h4>
+            <div class="price">💰 ${t.price}</div>
+            <div class="desc">${t.desc}</div>
+            <a href="${t.link}" target="_blank">Visitar →</a>
+          </div>`).join('')}
+        </div>
+        <!-- Checklist -->
+        <div class="section-title">✅ Checklist</div>
+        <div class="checklist">
+          ${lvl.checklist.map((item, ci) => `<label class="checklist-item">
+            <input type="checkbox" ${savedChecks[ci] ? 'checked' : ''} onchange="toggleCheck('${lvl.id}',${ci},this.checked)">
+            <span>${item}</span>
+          </label>`).join('')}
+        </div>
+        <!-- Notes -->
+        <div class="section-title">📝 Mis Notas</div>
+        <textarea class="notes-area" placeholder="Escribe tus notas para ${lvl.title}..." onchange="saveNote('${lvl.id}',this.value)">${savedNotes}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleAccordion(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+  document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+function toggleCheck(levelId, index, checked) {
+  if (!state.checklists[levelId]) state.checklists[levelId] = {};
+  state.checklists[levelId][index] = checked;
+  saveState();
+}
+
+function saveNote(levelId, text) {
+  state.notes[levelId] = text;
+  saveState();
+}
+
+// ===== INIT =====
+function init() {
+  updateStreak();
+  renderGuide();
+  updateUI();
+  // Restore mode
+  if (state.currentMode === 'game') switchMode('game');
+}
+
+init();
+
+// ===== SERVICE WORKER =====
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(reg => {
+  navigator.serviceWorker.register('sw.js').then(reg => {
     console.log('SW registered:', reg.scope);
-  }).catch(err => console.log('SW failed:', err));
+  }).catch(err => {
+    console.log('SW registration failed (normal for local dev):', err);
+  });
 }
-
-// PWA Install prompt
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  // Show install button
-  const installBtn = document.createElement('button');
-  installBtn.className = 'fab-top';
-  installBtn.style.cssText = 'background:var(--green);color:#000;font-size:12px;width:auto;padding:10px 14px;border-radius:10px;';
-  installBtn.innerHTML = '📱 Instalar App';
-  installBtn.onclick = () => {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(choice => {
-      if (choice.outcome === 'accepted') showToast('📱 App instalada!');
-      deferredPrompt = null;
-      installBtn.remove();
-    });
-  };
-  document.querySelector('.fab').prepend(installBtn);
-});
 </script>
 </body>
 </html>
-
